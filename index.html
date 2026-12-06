@@ -75,6 +75,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding-bot
 .fb{margin-top:12px;border-radius:10px;padding:12px 14px;border-left:6px solid var(--ok);background:var(--panel)}
 .fb.no{border-left-color:var(--bad)}
 .fb h3{margin:0 0 4px;font-size:20px}
+.fb,.card{scroll-margin-top:12px}
 .fb p{margin:4px 0}
 .ref{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--mut);margin-top:6px;flex-wrap:wrap}
 .chip{display:inline-block;padding:2px 8px;border-radius:5px;font-size:12.5px;font-weight:700;white-space:nowrap}
@@ -1025,6 +1026,9 @@ function renderReview(){
  <div class="opts">${opts.map((x,k)=>{let c='';if(a){if(x.o[1])c=' right';else if(a.pick===k)c=' wrong'}return `<button class="opt${c}" data-k="${k}" ${a?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(x.o[0])}</span></button>`}).join('')}</div>
  ${a?fb(a.ok,a.ok?'':(opts[a.pick].o[2]||''),w,r,t)+'<div class="row"><button class="btn" id="nextR">Next</button></div>':''}</div></article>`;
 }
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function toFb(){const f=$('#stage .fb');if(f)requestAnimationFrame(()=>f.scrollIntoView({block:'start',behavior:smooth()}))}
+function toTop(){const c=$('#stage .card');if(c)requestAnimationFrame(()=>c.scrollIntoView({block:'start',behavior:smooth()}))}
 /* ---------- MCI triage (EMS) ---------- */
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -1084,7 +1088,7 @@ function renderPump(){
  ${PP.done?`<div class="fb${PP.ok?'':' no'}"><h3>${PP.ok?'Correct':'Not quite'}</h3><p>NP ${p.NP} + FL (${p.C} × ${(p.Q/100).toFixed(2)}² × ${(p.L/100).toFixed(1)} = ${p.FL.toFixed(1)}) + elevation ${p.EL} = <b>${p.ans.toFixed(1)} psi</b>, so about ${Math.round(p.ans/5)*5} psi.</p><div class="ref">Ref: FL = C × Q² × L · C is 15.5 for 1¾ in, 2 for 2½ in · 5 psi per floor above the first</div></div><div class="row"><button class="btn" id="pNext">Next problem</button></div>`:''}
  </div></article>`;
 }
-document.addEventListener('submit',e=>{if(e.target.id!=='pForm')return;e.preventDefault();const v=parseFloat($('#pIn').value);if(isNaN(v))return;PP.val=String(v);PP.done=true;PP.ok=Math.abs(v-PP.p.ans)<=5;db.pump.n++;if(PP.ok)db.pump.ok++;store.set(db);renderPump();const f=$('.fb');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'})});
+document.addEventListener('submit',e=>{if(e.target.id!=='pForm')return;e.preventDefault();const v=parseFloat($('#pIn').value);if(isNaN(v))return;PP.val=String(v);PP.done=true;PP.ok=Math.abs(v-PP.p.ans)<=5;db.pump.n++;if(PP.ok)db.pump.ok++;store.set(db);renderPump();toFb()});
 /* ---------- home ---------- */
 function withTrack(tr,fn){const o=st.tr;useTrack(tr);try{return fn()}finally{useTrack(o)}}
 function counts(tr,l){return withTrack(tr,()=>({c:SC.filter(sc=>stepsFor(sc,l).length>=2).length,d:DR.filter(d=>li(d[0])<=li(l)).length,k:CD.filter(c=>li(c[0])<=li(l)).length,done:db[l].done,acc:db[l].done?Math.round(100*db[l].right/db[l].done):null}))}
@@ -1143,18 +1147,18 @@ document.addEventListener('click',e=>{
   if(st.mode==='call'){const sc=SC.find(s=>s.id===st.sc),s=stepsFor(sc,st.lv)[st.step];st.res[st.step]=ok;record(`s:${sc.id}:${s.i}`,ok,protoOf(sc.r))}
   else if(st.mode==='drill'){const d=DR[st.drillI];record('d'+st.drillI,ok,protoOf(d[4]))}
   else if(st.mode==='review'){record(st.revKey,ok,st.revMeta.proto)}
-  render();const f=$('.fb');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'});return}
- if(t.dataset.tag&&TRI&&!TRI.fb){if(!TRI.t0){TRI.t0=Date.now();clearInterval(tTimer);tTimer=setInterval(()=>{const c=$('#tClock');if(TRI&&TRI.t0&&TRI.i<10&&c&&st.mode==='extra'&&st.tr==='ems')c.textContent=mmss((Date.now()-TRI.t0)/1000)},250)}const p=TRI.pts[TRI.i],ok=t.dataset.tag===p.tag;if(ok)TRI.ok++;TRI.res.push({d:p.d,you:t.dataset.tag,tag:p.tag,ok});TRI.fb={ok};render();return}
+  render();toFb();return}
+ if(t.dataset.tag&&TRI&&!TRI.fb){if(!TRI.t0){TRI.t0=Date.now();clearInterval(tTimer);tTimer=setInterval(()=>{const c=$('#tClock');if(TRI&&TRI.t0&&TRI.i<10&&c&&st.mode==='extra'&&st.tr==='ems')c.textContent=mmss((Date.now()-TRI.t0)/1000)},250)}const p=TRI.pts[TRI.i],ok=t.dataset.tag===p.tag;if(ok)TRI.ok++;TRI.res.push({d:p.d,you:t.dataset.tag,tag:p.tag,ok});TRI.fb={ok};render();toFb();return}
  const id=t.id;
- if(id==='next'){st.step++;st.answered=null;if(st.step>=stepsFor(SC.find(s=>s.id===st.sc),st.lv).length){const n=st.res.filter(Boolean).length;db[st.lv].doneSc=db[st.lv].doneSc||{};db[st.lv].doneSc[st.sc]=Math.round(100*n/st.res.length);store.set(db)}render()}
+ if(id==='next'){st.step++;st.answered=null;if(st.step>=stepsFor(SC.find(s=>s.id===st.sc),st.lv).length){const n=st.res.filter(Boolean).length;db[st.lv].doneSc=db[st.lv].doneSc||{};db[st.lv].doneSc[st.sc]=Math.round(100*n/st.res.length);store.set(db)}render();toTop()}
  else if((id==='nextCall'||id==='rand')&&st.mix){const o=st.tr==='ems'?'fire':'ems';setLv(db.profile[o]||st.lastLv[o]);pickRandom();render();$('#stage').scrollIntoView({block:'start'})}
  else if(id==='nextCall'||id==='rand'){const l=scenList();let i=l.findIndex(s=>s.id===st.sc);let n=id==='rand'?Math.floor(Math.random()*l.length):(i+1)%l.length;if(l.length>1&&l[n].id===st.sc)n=(n+1)%l.length;st.sc=l[n].id;st.step=0;st.res=[];st.answered=null;lastV={};render();$('#stage').scrollIntoView({block:'start'})}
  else if(id==='again'){st.step=0;st.res=[];st.answered=null;lastV={};render()}
- else if(id==='nextD'){st.drillI=null;st.answered=null;render()}
+ else if(id==='nextD'){st.drillI=null;st.answered=null;render();toTop()}
  else if(id==='tGo'){TRI={pts:Array.from({length:10},triPatient),i:0,ok:0,t0:null,res:[],fb:null};render()}
- else if(id==='tNext'){TRI.i++;TRI.fb=null;render()}
- else if(id==='pNext'){pumpNew();render();const i=$('#pIn');if(i)i.focus()}
- else if(id==='nextR'){st.answered=null;render()}
+ else if(id==='tNext'){TRI.i++;TRI.fb=null;render();toTop()}
+ else if(id==='pNext'){pumpNew();render();toTop();const i=$('#pIn');if(i)i.focus({preventScroll:true})}
+ else if(id==='nextR'){st.answered=null;render();toTop()}
  else if(id==='flip'){st.flip=true;render()}
  else if(id==='cOk'||id==='cNo'){const c=CD[st.cardI];record('c'+st.cardI,id==='cOk',protoOf(c[3]));st.cardI=null;st.flip=false;render()}
  else if(id==='skipC'){st.cardI=null;render()}
