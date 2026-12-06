@@ -13,7 +13,7 @@
    COLOUR white / near-black; EMT amber, AEMT green, Paramedic navy, OLMC red exactly as the protocol key
    TYPE Barlow Condensed (rig and monitor lettering) + Barlow
    LAYOUT level tabs across the top, call card left, progress column right; phone stacks card then progress */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14171c,#e9edf2);--mut:light-dark(#5b636e,#9aa4b1);--line:light-dark(#dfe3e8,#2a313b);--panel:light-dark(#f4f6f8,#161b22);--emt:#f2a900;--aemt:#00a651;--para:#12307a;--parat:light-dark(#12307a,#8ea6ff);--olmc:#c8102e;--ok:light-dark(#0b7a3b,#3ccf7a);--bad:light-dark(#b3141f,#ff6b6b);--lv:var(--aemt);--mon:#0b0f0c}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14171c,#e9edf2);--mut:light-dark(#5b636e,#9aa4b1);--line:light-dark(#dfe3e8,#2a313b);--panel:light-dark(#f4f6f8,#161b22);--emt:#f2a900;--aemt:#00a651;--aemt-ink:#007a3d;--tag-g:#18793f;--para:#12307a;--parat:light-dark(#12307a,#8ea6ff);--olmc:#c8102e;--ok:light-dark(#0b7a3b,#3ccf7a);--bad:light-dark(#b3141f,#ff6b6b);--lv:var(--aemt);--mon:#0b0f0c}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,6 +28,8 @@ h2{font-size:26px;line-height:1.1;margin:0 0 6px}
 h3{font-size:20px;margin:0 0 6px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--lv);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+[tabindex="-1"]:focus-visible{outline:3px solid var(--lv);outline-offset:4px;border-radius:4px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
 header{padding:22px 0 0}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
@@ -38,10 +40,11 @@ header{padding:22px 0 0}
 .tab[data-l=E]{border-top-color:var(--emt)}
 .tab[data-l=A]{border-top-color:var(--aemt)}
 .tab[data-l=P]{border-top-color:var(--para)}
-.tab[aria-selected=true]{background:var(--lv);color:#fff}
-.tab[aria-selected=true] b{color:#fff;opacity:.9}
-body[data-lv=E] .tab[aria-selected=true],body[data-lv=E] .tab[aria-selected=true] b{color:#1a1300}
-body[data-lv=P] .tab[aria-selected=true]{background:var(--para)}
+.tab[aria-pressed=true]{background:var(--lv);color:#fff}
+body[data-lv=A] .tab[aria-pressed=true],body[data-lv=A] .btn{background:var(--aemt-ink)}
+.tab[aria-pressed=true] b{color:#fff;opacity:.9}
+body[data-lv=E] .tab[aria-pressed=true],body[data-lv=E] .tab[aria-pressed=true] b{color:#1a1300}
+body[data-lv=P] .tab[aria-pressed=true]{background:var(--para)}
 .modes{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
 .mode{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600}
 .mode[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -70,6 +73,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding-bot
 .opt:hover:not(:disabled){border-color:var(--lv)}
 .opt .k{flex:none;width:26px;height:26px;border-radius:6px;background:var(--panel);display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif}
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.opt .mark{display:block;font-style:normal;font:700 13px Barlow,sans-serif;margin-top:4px;letter-spacing:.01em}
+.opt.right .mark{color:var(--ok)}.opt.wrong .mark{color:var(--bad)}
 .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--bg))}
 .opt:disabled{cursor:default}
 .fb{margin-top:12px;border-radius:10px;padding:12px 14px;border-left:6px solid var(--ok);background:var(--panel)}
@@ -79,7 +84,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding-bot
 .fb p{margin:4px 0}
 .ref{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--mut);margin-top:6px;flex-wrap:wrap}
 .chip{display:inline-block;padding:2px 8px;border-radius:5px;font-size:12.5px;font-weight:700;white-space:nowrap}
-.c-E{background:var(--emt);color:#1a1300}.c-A{background:var(--aemt);color:#fff}.c-P{background:var(--para);color:#fff}.c-O{background:var(--olmc);color:#fff}
+.c-E{background:var(--emt);color:#1a1300}.c-A{background:var(--aemt-ink);color:#fff}.c-P{background:var(--para);color:#fff}.c-O{background:var(--olmc);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .btn{border:0;border-radius:10px;padding:11px 18px;min-height:46px;font-weight:700;background:var(--lv);color:#fff;font-size:16px}
 body[data-lv=E] .btn{color:#1a1300}
@@ -94,6 +99,7 @@ body[data-lv=P] .btn{background:var(--para)}
 .pick[aria-current=true]{border-color:var(--lv);box-shadow:inset 0 -3px 0 var(--lv)}
 .pick .ok{color:var(--ok);font-weight:700}
 aside{display:grid;gap:16px;align-content:start}
+.panel h2{font-size:20px;margin:0 0 6px}
 .panel{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
 .big{font:700 44px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -129,8 +135,8 @@ body[data-lv=V]{--lv:var(--v36)}
 body[data-lv=F]{--lv:var(--ff1)}
 body[data-lv=T]{--lv:var(--ff2t)}
 .tab[data-l=V]{border-top-color:var(--v36)}.tab[data-l=F]{border-top-color:var(--ff1)}.tab[data-l=T]{border-top-color:var(--ff2)}
-body[data-lv=F] .tab[aria-selected=true],body[data-lv=F] .tab[aria-selected=true] b,body[data-lv=F] .btn{color:#1f0b00}
-body[data-lv=T] .tab[aria-selected=true],body[data-lv=T] .btn{background:var(--ff2)}
+body[data-lv=F] .tab[aria-pressed=true],body[data-lv=F] .tab[aria-pressed=true] b,body[data-lv=F] .btn{color:#1f0b00}
+body[data-lv=T] .tab[aria-pressed=true],body[data-lv=T] .btn{background:var(--ff2)}
 .c-V{background:var(--v36);color:#fff}.c-F{background:var(--ff1);color:#1f0b00}.c-T{background:var(--ff2);color:#fff}
 .monitor.scene{background:#111;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .scene .vit{background:#14110f}
@@ -158,8 +164,8 @@ body[data-view=home] main{grid-template-columns:minmax(0,1fr);padding-top:18px}
 .lvb{border:1.5px solid var(--line);border-top:6px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;min-height:64px;text-align:left;font-size:13px;color:var(--mut)}
 .lvb b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
 .lvb.l-E{border-top-color:var(--emt)}.lvb.l-A{border-top-color:var(--aemt)}.lvb.l-P{border-top-color:var(--para)}.lvb.l-V{border-top-color:var(--v36)}.lvb.l-F{border-top-color:var(--ff1)}.lvb.l-T{border-top-color:var(--ff2)}
-.lvb[aria-checked=true]{border-color:var(--ink);background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
-.lvb[aria-checked=true]:not([class*=l-]){border-top-color:var(--ink)}
+.lvb[aria-pressed=true]{border-color:var(--ink);background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.lvb[aria-pressed=true]:not([class*=l-]){border-top-color:var(--ink)}
 .starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
 @media(max-width:860px){.starts{grid-template-columns:minmax(0,1fr)}}
 .start{border:1px solid var(--line);border-left:8px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;background:var(--bg);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
@@ -176,7 +182,7 @@ button.start:hover{border-color:var(--ink)}
 @media(max-width:600px){.tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tb{border:0;border-radius:10px;min-height:56px;font:700 20px "Barlow Condensed",sans-serif}
 .tb:disabled{opacity:.45;cursor:default}
-.t-g{background:#1f9d55;color:#fff}.t-y{background:#f2c200;color:#1a1300}.t-r{background:#d0021b;color:#fff}.t-b{background:#111;color:#fff;box-shadow:inset 0 0 0 1px #555}
+.t-g{background:var(--tag-g);color:#fff}.t-y{background:#f2c200;color:#1a1300}.t-r{background:#d0021b;color:#fff}.t-b{background:#111;color:#fff;box-shadow:inset 0 0 0 1px #555}
 .tg{display:inline-block;padding:1px 8px;border-radius:5px;font-size:12.5px;font-weight:700;margin-right:2px}
 .ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 .ans label{font-weight:700}
@@ -193,7 +199,7 @@ button.start:hover{border-color:var(--ink)}
     </div>
     <div class="trk" role="group" aria-label="Practice track"><button class="tbtn" data-tr="ems">EMS</button><button class="tbtn" data-tr="fire">Fire</button><span class="mixpill" id="mixpill">Mixed shift</span></div>
   </div>
-  <div class="tabs" role="tablist" aria-label="Certification level" id="tabs"></div>
+  <div class="tabs" role="group" aria-label="Certification level" id="tabs"></div>
   <nav class="modes" aria-label="Practice mode">
     <button class="mode" data-m="call" id="m-call">Run a call</button>
     <button class="mode" data-m="drill" id="m-drill">Dose drill</button>
@@ -202,11 +208,12 @@ button.start:hover{border-color:var(--ink)}
     <button class="mode" data-m="review" id="m-review">Review misses<span id="missN"></span></button>
   </nav>
 </header>
+<noscript><p class="wrap">Run Cards needs JavaScript turned on to run calls and save progress.</p></noscript>
 <main class="wrap">
-  <section id="stage" aria-live="polite"></section>
+  <section id="stage" aria-label="Practice"></section>
   <aside>
     <div class="panel">
-      <h3 id="pTitle">AEMT progress</h3>
+      <h2 id="pTitle">AEMT progress</h2>
       <div class="stats">
         <div><b id="sAcc">–</b>accuracy</div>
         <div><b id="sDone">0</b>answered</div>
@@ -214,12 +221,12 @@ button.start:hover{border-color:var(--ink)}
       </div>
     </div>
     <div class="panel">
-      <h3 id="barsH">By protocol</h3>
+      <h2 id="barsH">By protocol</h2>
       <p class="mini" id="barsNote">Answer questions to see where you are strong and weak.</p>
       <div class="bars" id="bars"></div>
     </div>
     <div class="panel">
-      <h3>How this works</h3>
+      <h2>How this works</h2>
       <p class="mini" id="howTxt">Each tab builds on the levels below it: AEMT includes every EMT call, drill and card; Paramedic includes EMT and AEMT. Where the answer depends on certification, you also get a scope check answered as your lower-level partner. Use the level buttons in drills and cards to focus on one level. Every answer cites its protocol page. Missed items come back more often until you get them right three times in a row.</p>
       <div class="row"><button class="ghost" id="reset">Reset this level's progress</button></div>
       <p class="mini" id="resetMsg"></p>
@@ -898,7 +905,7 @@ let LV,SC,REM,DR,CD,CAT,RL;
 function useTrack(tr){st.tr=tr;({LV,SC,REM,DR,CD,CAT,RL}=TR[tr])}
 const store={get(){try{return JSON.parse(localStorage.getItem('runcards-v1'))||{}}catch(e){return {}}},set(v){try{localStorage.setItem('runcards-v1',JSON.stringify(v))}catch(e){}}};
 let db=store.get();
-db.profile=db.profile||{ems:null,fire:null};db.tri=db.tri||{best:null,runs:0};db.pump=db.pump||{n:0,ok:0};
+db.profile=db.profile||{ems:null,fire:null};if(!'EAP'.includes(db.profile.ems)||!db.profile.ems)db.profile.ems=null;if(!'VFT'.includes(db.profile.fire)||!db.profile.fire)db.profile.fire=null;db.tri=db.tri||{best:null,runs:0};db.pump=db.pump||{n:0,ok:0};
 for(const l of 'EAPVFT'){db[l]=db[l]||{items:{},streak:0,done:0,right:0,proto:{}}}
 let st={view:'home',tr:'ems',mix:false,lastLv:{ems:'A',fire:'V'},f:'all',lv:'A',mode:'call',sc:'acs',step:0,res:[],answered:null,drillI:null,cardI:null,flip:false,rq:[],rqI:0};
 const hashLv={emt:'E',aemt:'A',paramedic:'P',ff36:'V',ffi:'F',ffii:'T'},lvHash={E:'emt',A:'aemt',P:'paramedic',V:'ff36',F:'ffi',T:'ffii'};
@@ -971,8 +978,8 @@ function renderCall(){
   const opts=a?a.opts:shuffle(s.o.map((o,j)=>({o,j})),sc.id.length*31+st.step*7+li(st.lv));
   if(!a)st.curOpts=opts;
   body=`<div class="body"><div class="steps">${steps.map((x,k)=>`<span class="${k<st.step?(st.res[k]?'d':'x'):k===st.step?'n':''}"></span>`).join('')}</div>
-  ${s.pt?`<p class="partner"><span class="chip c-${s.pt}">${LVN[s.pt]}</span> Scope check: your ${LVN[s.pt]} partner is on this one. Answer as the ${LVN[s.pt]}.</p>`:''}<p class="say">${esc(s.say)}</p><p class="q">${esc(s.q)}</p>
-  <div class="opts">${opts.map((x,k)=>{let c='';if(a){if(x.o[1])c=' right';else if(a.pick===k)c=' wrong'}return `<button class="opt${c}" data-k="${k}" ${a?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(x.o[0])}</span></button>`}).join('')}</div>
+  ${s.pt?`<p class="partner"><span class="chip c-${s.pt}">${LVN[s.pt]}</span> Scope check: your ${LVN[s.pt]} partner is on this one. Answer as the ${LVN[s.pt]}.</p>`:''}<p class="say">${esc(s.say)}</p><p class="q" tabindex="-1">${esc(s.q)}</p>
+  ${optsHtml(opts,a)}
   ${a?fb(a.ok,a.ok?'':(opts[a.pick].o[2]||''),s.w,s.r||sc.r,s.t||s.lv)+`<div class="row"><button class="btn" id="next">${st.step+1<steps.length?'Next':'Finish call'}</button></div>`:''}</div>`;
  }
  const v=curVitals(sc,steps);
@@ -980,36 +987,38 @@ function renderCall(){
  const e=$('#ecg');if(e){ecgObs.disconnect();ecgObs.observe(e);drawEcg(v.hr)}
  const cur=$('.pick[aria-current=true]');if(cur&&st.step===0&&!st.answered)cur.scrollIntoView({block:'nearest',inline:'nearest'});
 }
+function optsHtml(opts,a){return `<div class="opts" role="group" aria-label="Answer choices">${opts.map((x,k)=>{let c='',m='';if(a){if(x.o[1]){c=' right';m=a.pick===k?'Your answer, correct':'Correct answer'}else if(a.pick===k){c=' wrong';m='Your answer'}}return `<button class="opt${c}" data-k="${k}" ${a?'disabled':''}><span class="k">${'ABCD'[k]}</span><span class="ot">${esc(x.o[0])}${m?`<em class="mark">${m}</em>`:''}</span></button>`}).join('')}</div>`}
 function fb(ok,why,w,r,t){
- return `<div class="fb${ok?'':' no'}"><h3>${ok?'Correct':'Not quite'}</h3>${why?`<p>${esc(why)}</p>`:''}${w?`<p>${esc(w)}</p>`:''}<div class="ref">${RL} ${esc(r)} ${chips(t)}</div></div>`;
+ const A=st.answered,R=!ok&&A?A.opts.findIndex(x=>x.o[1]):-1;
+ return `<div class="fb${ok?'':' no'}"><h3 tabindex="-1">${ok?'Correct':'Not quite'}</h3>${R>=0?`<p><b>Correct answer: ${'ABCD'[R]}.</b> ${esc(A.opts[R].o[0])}</p>`:''}${why?`<p>${esc(why)}</p>`:''}${w?`<p>${esc(w)}</p>`:''}<div class="ref">${RL} ${esc(r)} ${chips(t)}</div></div>`;
 }
 /* ---------- drill mode ---------- */
 function renderDrill(){
- const pool=drillsFor(st.lv);if(!pool.length){st.f='all';return renderDrill()}
+ const pool=drillsFor(st.lv);if(!pool.length){if(st.f!=='all'){st.f='all';return renderDrill()}$('#stage').innerHTML=`<article class="card"><div class="empty"><h3>No drill questions at this level yet</h3></div></article>`;return}
  if(st.drillI===null||!pool.find(x=>x.i===st.drillI)){const due=pool.filter(x=>((db[st.lv].items['d'+x.i]||{}).box||0)<3);const src=due.length?due:pool;st.drillI=src[Math.floor(Math.random()*src.length)].i;st.answered=null}
  const d=DR[st.drillI],a=st.answered;
  const opts=a?a.opts:shuffle(d[2].map((o,j)=>({o:[o,j===0],j})),st.drillI*13+7);
  if(!a)st.curOpts=opts;
  const it=db[st.lv].items['d'+st.drillI];
  $('#stage').innerHTML=filt(DR)+`<article class="card"><div class="dispatch"><h2>${TR[st.tr].drillH}</h2><span class="cond">${pool.length} questions${st.f==='all'?' through '+LVN[st.lv]:' · '+LVN[st.f]+' only'} · ${it?'seen '+it.seen+'×':'new'}</span></div><div class="body">
- <div class="ref" style="margin:0 0 4px">${chips(d[0])}</div><p class="q">${esc(d[1])}</p>
- <div class="opts">${opts.map((x,k)=>{let c='';if(a){if(x.o[1])c=' right';else if(a.pick===k)c=' wrong'}return `<button class="opt${c}" data-k="${k}" ${a?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(x.o[0])}</span></button>`}).join('')}</div>
+ <div class="ref" style="margin:0 0 4px">${chips(d[0])}</div><p class="q" tabindex="-1">${esc(d[1])}</p>
+ ${optsHtml(opts,a)}
  ${a?fb(a.ok,'',d[3],d[4],'')+'<div class="row"><button class="btn" id="nextD">Next question</button></div>':''}</div></article>`;
 }
 /* ---------- cards mode ---------- */
 function renderCards(){
- const pool=cardsFor(st.lv);if(!pool.length){st.f='all';return renderCards()}
+ const pool=cardsFor(st.lv);if(!pool.length){if(st.f!=='all'){st.f='all';return renderCards()}$('#stage').innerHTML=`<article class="card"><div class="empty"><h3>No recall cards at this level yet</h3></div></article>`;return}
  if(st.cardI===null||!pool.find(x=>x.i===st.cardI)){const due=pool.filter(x=>((db[st.lv].items['c'+x.i]||{}).box||0)<3);const src=due.length?due:pool;st.cardI=src[Math.floor(Math.random()*src.length)].i;st.flip=false}
  const c=CD[st.cardI];
- $('#stage').innerHTML=(st.mode==='cards'?filt(CD):'')+`<article class="card"><div class="dispatch"><h2>Recall card</h2><span class="cond">${pool.length} cards${st.f==='all'?' through '+LVN[st.lv]:' · '+LVN[st.f]+' only'}</span></div><div class="flash"><div class="ref" style="margin:0">${chips(c[0])}</div><div class="front">${esc(c[1])}</div>
+ $('#stage').innerHTML=(st.mode==='cards'?filt(CD):'')+`<article class="card"><div class="dispatch"><h2>Recall card</h2><span class="cond">${pool.length} cards${st.f==='all'?' through '+LVN[st.lv]:' · '+LVN[st.f]+' only'}</span></div><div class="flash"><div class="ref" style="margin:0">${chips(c[0])}</div><div class="front" tabindex="-1">${esc(c[1])}</div>
  ${st.flip?`<div class="back"><ul>${c[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ref">${RL} ${esc(c[3])}</div></div><div class="row"><button class="btn" id="cOk">I had it</button><button class="ghost" id="cNo">I missed some</button></div>`:`<p class="mini">Say it out loud, then flip.</p><div class="row"><button class="btn" id="flip">Show answer</button><button class="ghost" id="skipC">Skip</button></div>`}</div></article>`;
 }
 /* ---------- review mode ---------- */
 function reviewItem(key){
  const [t,...rest]=key.split(':');
- if(key[0]==='d')return {type:'d',i:+key.slice(1)};
- if(key[0]==='c')return {type:'c',i:+key.slice(1)};
- const sc=SC.find(s=>s.id===rest[0]);return sc?{type:'s',sc,i:+rest[1]}:null;
+ if(key[0]==='d'){const i=+key.slice(1);return DR[i]?{type:'d',i}:null}
+ if(key[0]==='c'){const i=+key.slice(1);return CD[i]?{type:'c',i}:null}
+ const sc=SC.find(s=>s.id===rest[0]);return sc&&sc.steps[+rest[1]]?{type:'s',sc,i:+rest[1]}:null;
 }
 function renderReview(){
  const keys=missList(st.lv).filter(k=>reviewItem(k));
@@ -1022,13 +1031,14 @@ function renderReview(){
  const opts=a?a.opts:shuffle(o.map((x,j)=>({o:x,j})),key.length*17+(db[st.lv].items[key].seen||1));
  if(!a)st.curOpts=opts;st.revKey=key;st.revMeta={w,r,t,proto:ri.type==='s'?protoOf(ri.sc.r):protoOf(r)};
  const box=db[st.lv].items[key].box;
- $('#stage').innerHTML=`<article class="card"><div class="dispatch"><h2>Review: ${esc(head)}</h2><span class="cond">${keys.length} to review · ${box}/3 in a row</span></div><div class="body">${ctx}<p class="q">${esc(q)}</p>
- <div class="opts">${opts.map((x,k)=>{let c='';if(a){if(x.o[1])c=' right';else if(a.pick===k)c=' wrong'}return `<button class="opt${c}" data-k="${k}" ${a?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(x.o[0])}</span></button>`}).join('')}</div>
+ $('#stage').innerHTML=`<article class="card"><div class="dispatch"><h2>Review: ${esc(head)}</h2><span class="cond">${keys.length} to review · ${box}/3 in a row</span></div><div class="body">${ctx}<p class="q" tabindex="-1">${esc(q)}</p>
+ ${optsHtml(opts,a)}
  ${a?fb(a.ok,a.ok?'':(opts[a.pick].o[2]||''),w,r,t)+'<div class="row"><button class="btn" id="nextR">Next</button></div>':''}</div></article>`;
 }
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-function toFb(){const f=$('#stage .fb');if(f)requestAnimationFrame(()=>f.scrollIntoView({block:'start',behavior:smooth()}))}
-function toTop(){const c=$('#stage .card');if(c)requestAnimationFrame(()=>c.scrollIntoView({block:'start',behavior:smooth()}))}
+function toFb(){const f=$('#stage .fb');if(!f)return;const h=f.querySelector('h3');if(h)h.focus({preventScroll:true});requestAnimationFrame(()=>f.scrollIntoView({block:'start',behavior:smooth()}))}
+function toTop(focusSel){const c=$('#stage .card');if(!c)return;const f=$(focusSel||'#stage .q,#stage .body h2,#stage .front');if(f){if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}requestAnimationFrame(()=>c.scrollIntoView({block:'start',behavior:smooth()}))}
+function refocus(sel){const b=$(sel);if(b)b.focus()}
 /* ---------- MCI triage (EMS) ---------- */
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -1051,6 +1061,9 @@ function triPatient(){const r=Math.random();let p;
  else p={k:'del',tag:'y',walk:false,br:'Yes',rr:14+Math.floor(Math.random()*14),pulse:'Present',crt:1+Math.floor(Math.random()*2),cmd:true,why:'Breathing under 30, perfusing, follows commands, cannot walk: Delayed.'};
  p.d=rnd(TFLAV[p.k]);return p}
 let TRI=null,tTimer=null;
+function triTick(){clearInterval(tTimer);tTimer=setInterval(()=>{const c=$('#tClock');if(TRI&&TRI.t0&&TRI.i<10&&c)c.textContent=mmss((Date.now()-TRI.t0)/1000)},250)}
+function triVisibility(){const on=st.view==='practice'&&st.mode==='extra'&&st.tr==='ems'&&!document.hidden;if(!TRI||!TRI.t0||TRI.i>=10)return;if(!on&&!TRI.pausedAt){TRI.pausedAt=Date.now();clearInterval(tTimer)}else if(on&&TRI.pausedAt){TRI.t0+=Date.now()-TRI.pausedAt;TRI.pausedAt=null;triTick()}}
+document.addEventListener('visibilitychange',triVisibility);
 function triBest(){const T=db.tri;return T.best?`Personal best: ${T.best.ok}/10 in ${mmss(T.best.t)} · ${T.runs} incident${T.runs===1?'':'s'} run`:'No incidents run yet'}
 function renderTri(){
  const head=()=>`<div class="dispatch"><h2>MCI triage: START</h2><span class="cond" id="tClock">${TRI&&TRI.t0&&TRI.i<10?mmss((Date.now()-TRI.t0)/1000):triBest()}</span></div>`;
@@ -1066,7 +1079,7 @@ function renderTri(){
   <div class="row"><button class="btn" id="tGo">Run another incident</button></div></div>`}
  else{const p=TRI.pts[TRI.i];
   body=`<div class="body"><div class="steps">${TRI.pts.map((x,k)=>`<span class="${k<TRI.i?(TRI.res[k].ok?'d':'x'):k===TRI.i?'n':''}"></span>`).join('')}</div>
-  <p class="say"><b>Patient ${TRI.i+1} of 10.</b> ${esc(p.d)}</p>
+  <p class="say q-pt" tabindex="-1"><b>Patient ${TRI.i+1} of 10.</b> ${esc(p.d)}</p>
   <dl class="pt"><dt>Walking</dt><dd>${p.walk?'Yes':'No'}</dd><dt>Breathing</dt><dd>${esc(p.br)}</dd>${p.rr?`<dt>Resp. rate</dt><dd>${p.rr}/min</dd><dt>Radial pulse</dt><dd>${p.pulse}</dd><dt>Cap refill</dt><dd>${p.crt} s</dd><dt>Follows commands</dt><dd>${p.cmd?'Yes':'No'}</dd>`:''}</dl>
   <div class="tags">${['g','y','r','b'].map(k=>`<button class="tb t-${k}" data-tag="${k}" ${TRI.fb?'disabled':''}>${TAGN[k]}</button>`).join('')}</div>
   ${TRI.fb?`<div class="fb${TRI.fb.ok?'':' no'}"><h3>${TRI.fb.ok?'Correct':'Should be '+TAGN[p.tag]}</h3><p>${esc(p.why)}</p></div><div class="row"><button class="btn" id="tNext">${TRI.i<9?'Next patient':'See results'}</button></div>`:''}</div>`}
@@ -1083,24 +1096,24 @@ function pumpNew(){
 function renderPump(){
  if(!PP)pumpNew();const p=PP.p,P=db.pump;
  $('#stage').innerHTML=`<article class="card"><div class="dispatch"><h2>Pump ops: discharge pressure</h2><span class="cond">${P.n?`${P.ok} of ${P.n} right (${Math.round(100*P.ok/P.n)}%)`:'Driver/operator skill'}</span></div><div class="body">
- <p class="q">${esc(p.txt)}</p><p class="say">What pump discharge pressure do you set? Within 5 psi counts.</p>
- <form class="ans" id="pForm"><label for="pIn">PDP (psi)</label><input id="pIn" type="number" inputmode="decimal" value="${esc(PP.val)}" ${PP.done?'disabled':''}><button class="btn" ${PP.done?'disabled':''}>Check</button></form>
+ <p class="q" tabindex="-1">${esc(p.txt)}</p><p class="say">What pump discharge pressure do you set? Within 5 psi counts.</p>
+ <form class="ans" id="pForm"><label for="pIn">PDP (psi)</label><input id="pIn" type="number" inputmode="decimal" min="0" max="1000" step="any" aria-describedby="pHint" value="${esc(PP.val)}" ${PP.done?'disabled':''}><span class="mini" id="pHint" role="alert"></span><button class="btn" ${PP.done?'disabled':''}>Check</button></form>
  ${PP.done?`<div class="fb${PP.ok?'':' no'}"><h3>${PP.ok?'Correct':'Not quite'}</h3><p>NP ${p.NP} + FL (${p.C} × ${(p.Q/100).toFixed(2)}² × ${(p.L/100).toFixed(1)} = ${p.FL.toFixed(1)}) + elevation ${p.EL} = <b>${p.ans.toFixed(1)} psi</b>, so about ${Math.round(p.ans/5)*5} psi.</p><div class="ref">Ref: FL = C × Q² × L · C is 15.5 for 1¾ in, 2 for 2½ in · 5 psi per floor above the first</div></div><div class="row"><button class="btn" id="pNext">Next problem</button></div>`:''}
  </div></article>`;
 }
-document.addEventListener('submit',e=>{if(e.target.id!=='pForm')return;e.preventDefault();const v=parseFloat($('#pIn').value);if(isNaN(v))return;PP.val=String(v);PP.done=true;PP.ok=Math.abs(v-PP.p.ans)<=5;db.pump.n++;if(PP.ok)db.pump.ok++;store.set(db);renderPump();toFb()});
+document.addEventListener('submit',e=>{if(e.target.id!=='pForm')return;e.preventDefault();const v=parseFloat($('#pIn').value);if(isNaN(v)||v<0||v>1000){$('#pHint').textContent='Enter a pressure between 0 and 1,000 psi.';$('#pIn').focus();return}PP.val=String(v);PP.done=true;PP.ok=Math.abs(v-PP.p.ans)<=5;db.pump.n++;if(PP.ok)db.pump.ok++;store.set(db);renderPump();toFb()});
 /* ---------- home ---------- */
 function withTrack(tr,fn){const o=st.tr;useTrack(tr);try{return fn()}finally{useTrack(o)}}
 function counts(tr,l){return withTrack(tr,()=>({c:SC.filter(sc=>stepsFor(sc,l).length>=2).length,d:DR.filter(d=>li(d[0])<=li(l)).length,k:CD.filter(c=>li(c[0])<=li(l)).length,done:db[l].done,acc:db[l].done?Math.round(100*db[l].right/db[l].done):null}))}
 function renderHome(){
  const P=db.profile;
- const lvBtns=(key,tr,none)=>`<div class="lvpick" role="radiogroup">${[[null,none,'Skip']].concat(TR[tr].LV.map(l=>[l,LVN[l],TABSUB[l]])).map(([l,n,sub])=>`<button class="lvb${l?' l-'+l:''}" role="radio" data-${key}="${l||'none'}" aria-checked="${P[tr]===l}"><b>${esc(n)}</b>${esc(sub)}</button>`).join('')}</div>`;
+ const lvBtns=(key,tr,none)=>`<div class="lvpick" role="group" aria-labelledby="h-${key}">${[[null,none,'Skip']].concat(TR[tr].LV.map(l=>[l,LVN[l],TABSUB[l]])).map(([l,n,sub])=>`<button class="lvb${l?' l-'+l:''}" data-${key}="${l||'none'}" aria-pressed="${P[tr]===l}"><b>${esc(n)}</b>${esc(sub)}</button>`).join('')}</div>`;
  const card=(tr,title,desc)=>{const l=P[tr];if(!l)return `<div class="start off"><h3>${title}</h3><p class="mini">Pick a${tr==='ems'?'n EMS':' fire'} level above to unlock.</p></div>`;const c=counts(tr,l);return `<button class="start l-${l}" data-start="${tr}"><span class="chip c-${l}">${LVN[l]}</span><h3>${title}</h3><p>${desc}</p><p class="mini">${c.c} calls · ${c.d} drills · ${c.k} cards${c.done?` · ${c.acc}% on ${c.done} answered`:''}</p></button>`};
  const both=P.ems&&P.fire;
  $('#stage').innerHTML=`<section class="home">
  <div class="hstep"><h2>1. Your levels</h2><p class="mini">Each level includes everything below it. AEMT practises EMT material too; Firefighter II includes 36-hour and Firefighter I.</p>
- <h3>EMS</h3>${lvBtns('pe','ems','Not EMS')}
- <h3>Fire</h3>${lvBtns('pf','fire','Not fire')}</div>
+ <h3 id="h-pe">EMS level</h3>${lvBtns('pe','ems','Not EMS')}
+ <h3 id="h-pf">Fire level</h3>${lvBtns('pf','fire','Not fire')}</div>
  <div class="hstep"><h2>2. What do you want to practise?</h2>
  <div class="starts">${card('ems','EMS calls','Patients on a live monitor, built from the UH EMS protocols, with dose drills, recall cards and MCI triage.')}${card('fire','Fire calls','Fireground decisions: size-up, Mayday, vehicle and EV fires, grass fires, hazmat, extrication, search. Plus pump ops problems.')}
  ${both?`<button class="start mix" data-start="mix"><span class="chip c-${P.ems}">${LVN[P.ems]}</span> <span class="chip c-${P.fire}">${LVN[P.fire]}</span><h3>Mixed shift</h3><p>Calls alternate between fire and EMS, like a real shift. Each keeps its own progress.</p></button>`:`<div class="start off"><h3>Mixed shift</h3><p class="mini">Pick both an EMS and a fire level to alternate between them.</p></div>`}</div></div>
@@ -1109,12 +1122,13 @@ function renderHome(){
 /* ---------- render ---------- */
 function render(){
  document.body.dataset.view=st.view;
+ triVisibility();
  if(st.view==='home'){document.body.dataset.lv='';$('#sub').textContent='Choose your levels, then pick a fire or EMS shift';for(const b of document.querySelectorAll('.tbtn'))b.setAttribute('aria-pressed','false');renderHome();return}
  document.body.dataset.lv=st.lv;
  $('#sub').textContent=TR[st.tr].sub;
  for(const b of document.querySelectorAll('.tbtn'))b.setAttribute('aria-pressed',b.dataset.tr===st.tr);
  $('#mixpill').hidden=!st.mix;
- $('#tabs').innerHTML=LV.map(l=>`<button class="tab" role="tab" id="tab-${l}" data-l="${l}" aria-selected="${l===st.lv}">${LVN[l]}<b>${TABSUB[l]}</b></button>`).join('');
+ $('#tabs').innerHTML=LV.map(l=>`<button class="tab" id="tab-${l}" data-l="${l}" aria-pressed="${l===st.lv}">${LVN[l]}<b>${TABSUB[l]}</b></button>`).join('');
  $('#m-drill').textContent=TR[st.tr].drill;$('#m-extra').textContent=TR[st.tr].extra;
  for(const b of document.querySelectorAll('.mode'))b.setAttribute('aria-pressed',b.dataset.m===st.mode);
  ({call:renderCall,drill:renderDrill,cards:renderCards,extra:st.tr==='ems'?renderTri:renderPump,review:renderReview})[st.mode]();
@@ -1136,11 +1150,12 @@ document.addEventListener('click',e=>{
  if(t.dataset.pe||t.dataset.pf){const tr=t.dataset.pe?'ems':'fire',v=t.dataset.pe||t.dataset.pf;db.profile[tr]=v==='none'?null:v;store.set(db);if(v!=='none')st.lastLv[tr]=v;renderHome();const b=document.querySelector(`[data-${t.dataset.pe?'pe':'pf'}="${v}"]`);if(b)b.focus();return}
  if(t.dataset.start){const k=t.dataset.start,P=db.profile;st.mix=k==='mix';st.mode='call';const tr=k==='mix'?(Math.random()<.5?'ems':'fire'):k;setLv(P[tr]);if(st.mix){pickRandom();render()}window.scrollTo(0,0);return}
  if(t.dataset.tr){if(t.dataset.tr!==st.tr)setLv(st.lastLv[t.dataset.tr]);return}
- if(t.classList.contains('tab'))return setLv(t.dataset.l);
- if(t.dataset.f){st.f=t.dataset.f;st.drillI=null;st.cardI=null;st.answered=null;st.flip=false;render();return}
+ if(t.classList.contains('tab')){setLv(t.dataset.l);refocus('#tab-'+t.dataset.l);return}
+ if(t.dataset.f){const f=t.dataset.f;st.f=f;st.drillI=null;st.cardI=null;st.answered=null;st.flip=false;render();refocus(`[data-f="${f}"]`);return}
  if(t.classList.contains('mode')){st.mode=t.dataset.m;st.answered=null;st.flip=false;st.cardI=null;st.drillI=null;render();return}
  if(t.dataset.go){st.mode=t.dataset.go;st.answered=null;render();return}
- if(t.dataset.sc){st.sc=t.dataset.sc;st.step=0;st.res=[];st.answered=null;lastV={};render();return}
+ if(t.dataset.sc){st.sc=t.dataset.sc;st.step=0;st.res=[];st.answered=null;lastV={};render();refocus(`.pick[data-sc="${t.dataset.sc}"]`);return}
+ if((t.classList.contains('opt')||t.dataset.tag)&&Date.now()<(st.lockUntil||0))return;
  if(t.classList.contains('opt')&&!t.disabled){
   const k=+t.dataset.k,opts=st.curOpts,ok=!!opts[k].o[1];
   st.answered={pick:k,ok,opts};
@@ -1148,26 +1163,27 @@ document.addEventListener('click',e=>{
   else if(st.mode==='drill'){const d=DR[st.drillI];record('d'+st.drillI,ok,protoOf(d[4]))}
   else if(st.mode==='review'){record(st.revKey,ok,st.revMeta.proto)}
   render();toFb();return}
- if(t.dataset.tag&&TRI&&!TRI.fb){if(!TRI.t0){TRI.t0=Date.now();clearInterval(tTimer);tTimer=setInterval(()=>{const c=$('#tClock');if(TRI&&TRI.t0&&TRI.i<10&&c&&st.mode==='extra'&&st.tr==='ems')c.textContent=mmss((Date.now()-TRI.t0)/1000)},250)}const p=TRI.pts[TRI.i],ok=t.dataset.tag===p.tag;if(ok)TRI.ok++;TRI.res.push({d:p.d,you:t.dataset.tag,tag:p.tag,ok});TRI.fb={ok};render();toFb();return}
+ if(t.dataset.tag&&TRI&&!TRI.fb){if(!TRI.t0){TRI.t0=Date.now();triTick()}const p=TRI.pts[TRI.i],ok=t.dataset.tag===p.tag;if(ok)TRI.ok++;TRI.res.push({d:p.d,you:t.dataset.tag,tag:p.tag,ok});TRI.fb={ok};render();toFb();return}
  const id=t.id;
+ if(['next','nextD','nextR','tNext','nextCall','rand','again','tGo'].includes(id))st.lockUntil=Date.now()+350;
  if(id==='next'){st.step++;st.answered=null;if(st.step>=stepsFor(SC.find(s=>s.id===st.sc),st.lv).length){const n=st.res.filter(Boolean).length;db[st.lv].doneSc=db[st.lv].doneSc||{};db[st.lv].doneSc[st.sc]=Math.round(100*n/st.res.length);store.set(db)}render();toTop()}
  else if((id==='nextCall'||id==='rand')&&st.mix){const o=st.tr==='ems'?'fire':'ems';setLv(db.profile[o]||st.lastLv[o]);pickRandom();render();$('#stage').scrollIntoView({block:'start'})}
  else if(id==='nextCall'||id==='rand'){const l=scenList();let i=l.findIndex(s=>s.id===st.sc);let n=id==='rand'?Math.floor(Math.random()*l.length):(i+1)%l.length;if(l.length>1&&l[n].id===st.sc)n=(n+1)%l.length;st.sc=l[n].id;st.step=0;st.res=[];st.answered=null;lastV={};render();$('#stage').scrollIntoView({block:'start'})}
- else if(id==='again'){st.step=0;st.res=[];st.answered=null;lastV={};render()}
+ else if(id==='again'){st.step=0;st.res=[];st.answered=null;lastV={};render();toTop()}
  else if(id==='nextD'){st.drillI=null;st.answered=null;render();toTop()}
- else if(id==='tGo'){TRI={pts:Array.from({length:10},triPatient),i:0,ok:0,t0:null,res:[],fb:null};render()}
- else if(id==='tNext'){TRI.i++;TRI.fb=null;render();toTop()}
+ else if(id==='tGo'){TRI={pts:Array.from({length:10},triPatient),i:0,ok:0,t0:null,res:[],fb:null};render();toTop('#stage .q-pt')}
+ else if(id==='tNext'){TRI.i++;TRI.fb=null;render();toTop('#stage .q-pt,#stage .body h2')}
  else if(id==='pNext'){pumpNew();render();toTop();const i=$('#pIn');if(i)i.focus({preventScroll:true})}
  else if(id==='nextR'){st.answered=null;render();toTop()}
- else if(id==='flip'){st.flip=true;render()}
- else if(id==='cOk'||id==='cNo'){const c=CD[st.cardI];record('c'+st.cardI,id==='cOk',protoOf(c[3]));st.cardI=null;st.flip=false;render()}
- else if(id==='skipC'){st.cardI=null;render()}
+ else if(id==='flip'){st.flip=true;render();refocus('#cOk')}
+ else if(id==='cOk'||id==='cNo'){const c=CD[st.cardI];record('c'+st.cardI,id==='cOk',protoOf(c[3]));st.cardI=null;st.flip=false;render();refocus('#stage .front')}
+ else if(id==='skipC'){st.cardI=null;render();refocus('#stage .front')}
  else if(id==='reset'){if(t.dataset.arm){db[st.lv]={items:{},streak:0,done:0,right:0,proto:{}};store.set(db);delete t.dataset.arm;t.textContent="Reset this level's progress";$('#resetMsg').textContent=LVN[st.lv]+' progress cleared.';render()}else{t.dataset.arm='1';t.textContent='Tap again to confirm';$('#resetMsg').textContent=''}}
 });
 document.addEventListener('keydown',e=>{
  if(e.target.matches('input,textarea'))return;if(st.mode==='extra'&&st.tr==='ems'&&TRI&&!TRI.fb){const k='1234'.indexOf(e.key);if(k>=0){const b=document.querySelectorAll('.tb')[k];if(b)b.click()}return}const k='abcd1234'.indexOf(e.key.toLowerCase());
  if(k>=0){const b=document.querySelectorAll('.opt:not(:disabled)')[k%4];if(b)b.click()}
- else if(e.key==='Enter'||e.key===' '){const n=$('#next,#nextD,#nextR,#nextCall,#flip,#tNext,#pNext');if(n&&document.activeElement===document.body){e.preventDefault();n.click()}}
+ else if(e.key==='Enter'||e.key===' '){const n=$('#next,#nextD,#nextR,#nextCall,#flip,#tNext,#pNext');const ae=document.activeElement;if(n&&(ae===document.body||ae.getAttribute('tabindex')==='-1')){e.preventDefault();n.click()}}
 });
 function fromHash(){const h=location.hash.slice(1),l=hashLv[h];if(l){if(l!==st.lv||st.view!=='practice')setLv(l)}else if(st.view!=='home')goHome()}
 window.addEventListener('hashchange',fromHash);
