@@ -2,6 +2,22 @@
 
 Scenarios and games to keep Fire and EMS knowledge current between calls. One HTML file, no install, no account. Progress stays in your browser.
 
+## New: Fire & EMS Run Cards
+
+[`run-cards/index.html`](run-cards/index.html) is a second trainer that opens on a home screen where you set your EMS level (EMT, AEMT or Paramedic) and your fire level (36-hour Volunteer, Firefighter I or Firefighter II), then choose **EMS calls**, **Fire calls** or a **Mixed shift** that alternates between them.
+
+- **EMS track:** 21 calls built from the UH EMS Prehospital Protocols (2026 R1.11), 83 dose and scope drills and 34 recall cards. Each level includes the levels below it (AEMT gets every EMT item), and scope checks show what your lower-level partner can do.
+- **Fire track:** 9 fireground calls (child trapped, Mayday, car and EV fire, grass fire by the tracks, CO alarm and kitchen fire, tanker rollover, extrication, strip mall, apartment search), 45 knowledge drills and 18 recall cards. Steps are tagged 36-hour, FFI or FFII, and each level includes the ones below it.
+- Every call ends with a debrief of what to remember on that type of call and what you missed. Missed items come back in Review until you get them right three times in a row.
+- Progress is kept separately for each level, in your browser.
+
+<p>
+  <img src="docs/screenshots/run-cards-home.jpg" width="380" alt="Run Cards home screen with AEMT and Firefighter II selected">
+  <img src="docs/screenshots/run-cards-fire.jpg" width="380" alt="Fire call debrief with points tagged 36-hour, FFI and FFII">
+</p>
+
+Unofficial study aid. It is not affiliated with University Hospitals and does not replace your protocols, medical director or department SOGs.
+
 <p>
   <img src="docs/screenshots/home.jpg" width="250" alt="Today screen with a 4-day streak and the daily drill">
   <img src="docs/screenshots/monitor.jpg" width="250" alt="Cardiac arrest call with the monitor showing ventricular fibrillation">
