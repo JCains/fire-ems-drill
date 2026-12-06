@@ -2,7 +2,7 @@
 
 Scenario practice to keep fire and EMS skills current between calls. One HTML file, no install, no account. Progress stays in your browser.
 
-Pick your EMS level (EMT, AEMT or Paramedic) and your fire level (36-hour Volunteer, Firefighter I or Firefighter II) on the home screen, then choose **EMS calls**, **Fire calls** or a **Mixed shift** that alternates between them.
+Pick your EMS level (EMT, AEMT or Paramedic) and your fire level (36-hour Volunteer, Firefighter I or Firefighter II) when the app first opens (you can change them any time in **Settings**), then choose **EMS calls**, **Fire calls** or a **Mixed shift** that alternates between them.
 
 <p>
   <img src="docs/screenshots/home.jpg" width="250" alt="Home screen with AEMT and Firefighter II selected">
@@ -40,11 +40,13 @@ General firefighter training material: fire behavior, UL FSRI research, the 2024
 
 ## On every call
 
-The call ends with a debrief: what to remember on that type of call and what you missed. Missed items go to **Review misses** and come back until you get them right three times in a row.
+The call ends with a debrief: what to remember on that type of call, a step-by-step rundown of how the call runs on a real call in protocol order (steps above your level are dimmed), the protocol page, and what you missed. Finished calls get a green check and move to the end of the list. Missed items go to **Review misses** and come back until you get them right three times in a row.
 
 ## Run it
 
-Open `index.html` in any browser, or host it anywhere that serves static files.
+Open `index.html` in any browser, or host it anywhere that serves static files (GitHub Pages works: Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
+
+On iPhone, open the site in Safari, tap **Share**, then **Add to Home Screen**. It gets its own icon and opens full screen. The page carries a `noindex` tag so search engines skip it.
 
 ## Scope
 
@@ -52,4 +54,9 @@ Unofficial study aid. It is not affiliated with or endorsed by University Hospit
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+The code is MIT. See [LICENSE](LICENSE).
+
+The MIT license does not cover third-party material in this repo:
+
+- **Protocol pages** (`protocol/`) are rendered from the UH EMS Prehospital Protocols, 2026 R1.11, published by University Hospitals. They remain UH's material and are included for reference.
+- **Fire photos** come from Wikimedia Commons under their own Creative Commons licenses; each is credited in the app next to the photo.
