@@ -23,7 +23,8 @@ Each level includes everything below it. AEMT practises every EMT item; Paramedi
 
 Built from the **UH EMS Prehospital Protocols, 2026 R1.11**. Every answer cites its protocol page, and steps are coloured by scope the same way the protocol is: EMT amber, AEMT green, Paramedic navy, Online Medical Control red.
 
-- **Run a call:** 29 calls on a live, animated monitor (cardiac, respiratory, medical, trauma, pediatric, OB), including smoke inhalation with CO and cyanide, burns, chest trauma, crush, drowning, hypothermia, wide-complex tachycardia and a chainsaw amputation. Where the answer depends on certification, you get a scope check answered as your lower-level partner.
+- **Run a call:** 37 calls on a live, animated monitor: cardiac, respiratory, medical, OB, 10 trauma calls (including abdominal, maxillofacial, trauma arrest, burns, chest, crush, drowning and amputation) and 8 pediatric calls (croup, asthma, anaphylaxis, seizure, bike vs car, scald burn, asystole/PEA, bradycardia).
+- **Protocol pages in the review:** the end-of-call debrief shows that call's protocol page and its key points page, rendered from the PDF (the `protocol/` folder). Tap a page to open it full size. Where the answer depends on certification, you get a scope check answered as your lower-level partner.
 - **Dose drill:** 84 dose and scope questions.
 - **Recall cards:** 34 cards to say out loud, then flip.
 - **MCI triage:** START triage against the clock, ten patients a round, with the protocol's MCI notification steps. Your county MCI plan sets the triage system.
