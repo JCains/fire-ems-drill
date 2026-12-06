@@ -171,6 +171,20 @@ body[data-lv=T] .tab[aria-pressed=true],body[data-lv=T] .btn{background:var(--ff
 .scene .vit.chg::after{border-color:#ffb35c}
 /* ---- header extras ---- */
 .homebtn{all:unset;cursor:pointer;font:inherit}
+.setbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px}
+#setDlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;background:var(--bg);color:var(--ink)}
+#setDlg::backdrop{background:rgb(0 0 0/.6)}
+#setDlg h2{margin:0 0 12px;font:700 28px/1.1 "Barlow Condensed",sans-serif}
+#setDlg h3{margin:18px 0 2px}
+#setDlg h4{margin:14px 0 8px;font-size:15px}
+#setDlg .btn{background:var(--ink);color:var(--bg);width:100%}
+.uhwarn{padding:12px 14px;border-radius:10px;border:2px solid var(--olmc);background:color-mix(in srgb,var(--olmc) 12%,var(--bg));line-height:1.5;font-size:15px}
+.uhwarn b{color:light-dark(var(--olmc),#ff7a8a)}
+#setDlg .row.sticky{position:sticky;bottom:-22px;margin:16px -20px -22px;padding:12px 20px 18px;background:var(--bg);border-top:1px solid var(--line)}
+.mylv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 14px;border-radius:10px;background:var(--panel)}
+.mylv>div{display:flex;flex-direction:column;gap:4px}
+.mylv .chip{font-size:15px;padding:4px 10px}
+.mylv .ghost{margin-left:auto}
 .homebtn:focus-visible{outline:3px solid var(--lv);outline-offset:3px}
 .homebtn:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .trk{display:flex;gap:0;align-items:center;flex-wrap:wrap}
@@ -223,6 +237,7 @@ button.start:hover{border-color:var(--ink)}
       <p class="sub" id="sub">Choose your levels, then pick a fire or EMS shift</p>
     </div>
     <div class="trk" role="group" aria-label="Practice track"><button class="tbtn" data-tr="ems">EMS</button><button class="tbtn" data-tr="fire">Fire</button><span class="mixpill" id="mixpill">Mixed shift</span></div>
+    <button class="ghost setbtn" data-act="settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
   </div>
   <div class="tabs" role="group" aria-label="Certification level" id="tabs"></div>
   <nav class="modes" aria-label="Practice mode">
@@ -263,6 +278,7 @@ button.start:hover{border-color:var(--ink)}
   <p><b>Fire scenarios</b> follow general firefighter training material (fire behavior, UL FSRI research, the 2024 Emergency Response Guidebook, OSHA two-in/two-out). Your department’s SOGs and your officer come first.</p>
   <p>Progress is saved only in this browser.</p>
 </footer>
+<dialog id="setDlg" aria-labelledby="setH"><div id="setBody"></div></dialog>
 <script>
 {
 const LVN={E:'EMT',A:'AEMT',P:'Paramedic',V:'36-hr Volunteer',F:'Firefighter I',T:'Firefighter II'};
@@ -1544,15 +1560,22 @@ document.addEventListener('submit',e=>{if(e.target.id!=='pForm')return;e.prevent
 /* ---------- home ---------- */
 function withTrack(tr,fn){const o=st.tr;useTrack(tr);try{return fn()}finally{useTrack(o)}}
 function counts(tr,l){return withTrack(tr,()=>({c:SC.filter(sc=>stepsFor(sc,l).length>=2).length,d:DR.filter(d=>li(d[0])<=li(l)).length,k:CD.filter(c=>li(c[0])<=li(l)).length,done:db[l].done,acc:db[l].done?Math.round(100*db[l].right/db[l].done):null}))}
+function lvBtns(key,tr,none){const P=db.profile;return `<div class="lvpick" role="group" aria-labelledby="h-${key}">${[[null,none,'Skip']].concat(TR[tr].LV.map(l=>[l,LVN[l],TABSUB[l]])).map(([l,n,sub])=>`<button type="button" class="lvb${l?' l-'+l:''}" data-${key}="${l||'none'}" aria-pressed="${P[tr]===l}"><b>${esc(n)}</b>${esc(sub)}</button>`).join('')}</div>`}
+const UHWARN=`<div class="uhwarn" role="note"><b>UH protocols only.</b> Every EMS call, dose and treatment step in this app comes from the University Hospitals (UH) EMS Prehospital Protocols, 2026 R1.11. If your agency works under a different medical director or protocol set, doses, scope and steps may differ. On real calls, follow your own protocols, your medical director and Online Medical Control.</div>`;
+function renderSettings(){const first=!db.ack;$('#setBody').innerHTML=`<h2 id="setH">${first?'Before you start':'Settings'}</h2>${UHWARN}
+ <h3>Your levels</h3><p class="mini">Saved on this device and used every time you open the app. Each level includes everything below it.</p>
+ <h4 id="h-pe">EMS level</h4>${lvBtns('pe','ems','Not EMS')}
+ <h4 id="h-pf">Fire level</h4>${lvBtns('pf','fire','Not fire')}
+ <div class="row sticky"><button type="button" class="btn" id="setOk">${first?'I understand, continue':'Done'}</button></div>`}
+function openSettings(){const d=$('#setDlg');renderSettings();if(!d.open)d.showModal();const b=d.querySelector('.lvb[aria-pressed=true]')||$('#setOk');b.focus()}
+function closeSettings(){const d=$('#setDlg');if(!db.ack){db.ack=Date.now();store.set(db)}d.close();
+ if(st.view==='home')renderHome();else{const l=db.profile[st.tr];if(l&&l!==st.lv&&!st.mix)setLv(l);else render()}}
 function renderHome(){
  const P=db.profile;
- const lvBtns=(key,tr,none)=>`<div class="lvpick" role="group" aria-labelledby="h-${key}">${[[null,none,'Skip']].concat(TR[tr].LV.map(l=>[l,LVN[l],TABSUB[l]])).map(([l,n,sub])=>`<button class="lvb${l?' l-'+l:''}" data-${key}="${l||'none'}" aria-pressed="${P[tr]===l}"><b>${esc(n)}</b>${esc(sub)}</button>`).join('')}</div>`;
  const card=(tr,title,desc)=>{const l=P[tr];if(!l)return `<div class="start off"><h3>${title}</h3><p class="mini">Pick a${tr==='ems'?'n EMS':' fire'} level above to unlock.</p></div>`;const c=counts(tr,l);return `<button class="start l-${l}" data-start="${tr}"><span class="chip c-${l}">${LVN[l]}</span><h3>${title}</h3><p>${desc}</p><p class="mini">${c.c} calls · ${c.d} drills · ${c.k} cards${c.done?` · ${c.acc}% on ${c.done} answered`:''}</p></button>`};
  const both=P.ems&&P.fire;
  $('#stage').innerHTML=`<section class="home">
- <div class="hstep"><h2>1. Your levels</h2><p class="mini">Each level includes everything below it. AEMT practises EMT material too; Firefighter II includes 36-hour and Firefighter I.</p>
- <h3 id="h-pe">EMS level</h3>${lvBtns('pe','ems','Not EMS')}
- <h3 id="h-pf">Fire level</h3>${lvBtns('pf','fire','Not fire')}</div>
+ <div class="hstep"><h2>1. Your levels</h2><div class="mylv"><div><span class="mini">EMS</span>${P.ems?`<span class="chip c-${P.ems}">${LVN[P.ems]}</span>`:'<span class="mini">Not set</span>'}</div><div><span class="mini">Fire</span>${P.fire?`<span class="chip c-${P.fire}">${LVN[P.fire]}</span>`:'<span class="mini">Not set</span>'}</div><button class="ghost" data-act="settings" aria-haspopup="dialog">Change levels</button></div><p class="mini">Saved on this device. Change them any time in Settings. EMS content follows UH EMS protocols only.</p></div>
  <div class="hstep"><h2>2. What do you want to practise?</h2>
  <div class="starts">${card('ems','EMS calls','Patients on a live monitor, built from the UH EMS protocols, with dose drills, recall cards and MCI triage.')}${card('fire','Fire calls','Fireground decisions: size-up, Mayday, vehicle and EV fires, grass fires, hazmat, extrication, search. Plus pump ops problems.')}
  ${both?`<button class="start mix" data-start="mix"><span class="chip c-${P.ems}">${LVN[P.ems]}</span> <span class="chip c-${P.fire}">${LVN[P.fire]}</span><h3>Mixed shift</h3><p>Calls alternate between fire and EMS, like a real shift. Each keeps its own progress.</p></button>`:`<div class="start off"><h3>Mixed shift</h3><p class="mini">Pick both an EMS and a fire level to alternate between them.</p></div>`}</div></div>
@@ -1585,8 +1608,10 @@ function pickRandom(){st.sc=nextUp(scenList(),true);st.step=0;st.res=[];st.answe
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
- if(t.id==='home')return goHome();
- if(t.dataset.pe||t.dataset.pf){const tr=t.dataset.pe?'ems':'fire',v=t.dataset.pe||t.dataset.pf;db.profile[tr]=v==='none'?null:v;store.set(db);if(v!=='none')st.lastLv[tr]=v;renderHome();const b=document.querySelector(`[data-${t.dataset.pe?'pe':'pf'}="${v}"]`);if(b)b.focus();return}
+ if(t.dataset.act==='settings')return openSettings();
+ if(t.id==='setOk')return closeSettings();
+ if(t.id==='home'){if($('#setDlg').open)return;return goHome()}
+ if(t.dataset.pe||t.dataset.pf){const tr=t.dataset.pe?'ems':'fire',v=t.dataset.pe||t.dataset.pf;db.profile[tr]=v==='none'?null:v;store.set(db);if(v!=='none')st.lastLv[tr]=v;if($('#setDlg').open)renderSettings();else renderHome();const b=document.querySelector(`[data-${t.dataset.pe?'pe':'pf'}="${v}"]`);if(b)b.focus();return}
  if(t.dataset.start){const k=t.dataset.start,P=db.profile;st.mix=k==='mix';st.mode='call';const tr=k==='mix'?(Math.random()<.5?'ems':'fire'):k;setLv(P[tr]);if(st.mix){pickRandom();render()}window.scrollTo(0,0);return}
  if(t.dataset.tr){if(t.dataset.tr!==st.tr)setLv(st.lastLv[t.dataset.tr]);return}
  if(t.classList.contains('tab')){setLv(t.dataset.l);refocus('#tab-'+t.dataset.l);return}
@@ -1620,7 +1645,7 @@ document.addEventListener('click',e=>{
  else if(id==='reset'){if(t.dataset.arm){db[st.lv]={items:{},streak:0,done:0,right:0,proto:{}};store.set(db);delete t.dataset.arm;t.textContent="Reset this level's progress";$('#resetMsg').textContent=LVN[st.lv]+' progress cleared.';render()}else{t.dataset.arm='1';t.textContent='Tap again to confirm';$('#resetMsg').textContent=''}}
 });
 document.addEventListener('keydown',e=>{
- if(e.target.matches('input,textarea'))return;if(st.mode==='extra'&&st.tr==='ems'&&TRI&&!TRI.fb){const k='1234'.indexOf(e.key);if(k>=0){const b=document.querySelectorAll('.tb')[k];if(b)b.click()}return}const k='abcd1234'.indexOf(e.key.toLowerCase());
+ if(e.target.matches('input,textarea')||$('#setDlg').open)return;if(st.mode==='extra'&&st.tr==='ems'&&TRI&&!TRI.fb){const k='1234'.indexOf(e.key);if(k>=0){const b=document.querySelectorAll('.tb')[k];if(b)b.click()}return}const k='abcd1234'.indexOf(e.key.toLowerCase());
  if(k>=0){const b=document.querySelectorAll('.opt:not(:disabled)')[k%4];if(b)b.click()}
  else if(e.key==='Enter'||e.key===' '){const n=$('#next,#nextD,#nextR,#nextCall,#flip,#tNext,#pNext');const ae=document.activeElement;if(n&&(ae===document.body||ae.getAttribute('tabindex')==='-1')){e.preventDefault();n.click()}}
 });
@@ -1629,6 +1654,8 @@ window.addEventListener('hashchange',fromHash);
 {const l=hashLv[location.hash.slice(1)];if(l){useTrack(trOf(l));st.lv=l;st.view='practice';st.lastLv[st.tr]=l}else{useTrack('ems');st.lv=db.profile.ems||'A'}}
 for(const tr of ['ems','fire'])if(db.profile[tr]&&st.lastLv[tr]!==st.lv)st.lastLv[tr]=db.profile[tr];
 render();
+$('#setDlg').addEventListener('cancel',e=>{e.preventDefault();if(db.ack)closeSettings()});
+if(!db.ack)openSettings();
 }
 </script>
 </body>
