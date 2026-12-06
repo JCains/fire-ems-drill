@@ -64,7 +64,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding-bot
 .vit.chg::after{content:"";position:absolute;inset:0;border:2px solid #39ff88;animation:pulse 1.2s ease-out 1 forwards;pointer-events:none}
 @keyframes pulse{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.vit.chg::after{animation:none;opacity:0}}
-.ecg{height:34px;background:#0b0f0c;display:block;width:100%}
+.strip{position:relative}.lb{position:absolute;left:8px;font:600 11px Barlow,sans-serif;letter-spacing:.04em;pointer-events:none}.lb-e{top:4px;color:#39ff88;opacity:.8}.lb-p{top:58%;color:#4fd8ff;opacity:.8}
+.ecg{height:96px;background:#0b0f0c;display:block;width:100%;border-bottom:1px solid #000}
+@media(max-width:600px){.ecg{height:84px}}
 .body{padding:16px 18px 18px}
 .say{margin:0 0 10px;font-size:17px}
 .q{font:700 22px/1.2 "Barlow Condensed",sans-serif;margin:12px 0 12px}
@@ -947,16 +949,60 @@ function monitor(v){
  const f=[['hr','HR','',v.hr],['bp','BP','mmHg',v.bp],['sp','SpO2','%',v.sp],['rr','Resp','/min',v.rr],['co','EtCO2','mmHg',v.co],['bg','BGL','mg/dL',v.bg]].filter(x=>x[3]!==undefined);
  const h=f.map(x=>`<div class="vit ${x[0]}${lastV[x[0]]!==undefined&&lastV[x[0]]!==x[3]?' chg':''}"><i>${x[1]}</i><b>${esc(x[3])}<u>${x[3]==='--'||x[3]==='VF'?'':x[2]}</u></b></div>`).join('');
  lastV={...v};
- return `<div class="monitor">${h}</div><svg class="ecg" id="ecg" aria-hidden="true"></svg>`;
+ return `<div class="monitor">${h}</div><div class="strip"><canvas class="ecg" id="ecg" role="img" aria-label="Monitor strip"></canvas><span class="lb lb-e" aria-hidden="true">II</span><span class="lb lb-p" id="lbP" aria-hidden="true">Pleth</span></div>`;
 }
-function drawEcg(hr){
- const s=$('#ecg');if(!s)return;const W=s.clientWidth||600,H=34;let d='M0 '+H*.6;
- if(hr==='VF'){for(let x=0;x<W;x+=6){d+=` L${x} ${H*.55+Math.sin(x*.21)*8+Math.sin(x*.07)*5}`}}
- else if(typeof hr==='number'&&hr>0){const gap=Math.max(28,Math.min(160,9000/hr));for(let x=0;x<W;x+=gap){d+=` L${x+gap*.35} ${H*.6} l3 -3 l3 3 l${gap*.08} 0 l3 4 l4 -22 l4 26 l3 -8 l${gap*.12} 0 l5 -5 l5 5`}}
- else d+=` L${W} ${H*.6}`;
- s.innerHTML=`<path d="${d}" fill="none" stroke="#39ff88" stroke-width="1.6"/>`;
+/* ---------- monitor strip: lead II + pleth, synthesised from beat templates ---------- */
+const RH_SC={acs:'stemi',svt:'svt',hyperk:'hyperk'};
+const RH_NAME={sinus:'sinus rhythm',stemi:'sinus rhythm with ST elevation',svt:'regular narrow-complex tachycardia',hyperk:'wide QRS with peaked T waves',vf:'ventricular fibrillation',asys:'flat line'};
+const ECG={rh:'sinus',hr:80,sp:true,t:0,beat:0,rr:.75,x:0,last:null,raf:0,cv:null,prev:{e:null,p:null}};
+const gs=(u,m,w,a)=>a*Math.exp(-((u-m)*(u-m))/(2*w*w));
+function ecgBeat(u,rr,rh){
+ const q=Math.sqrt(rr),Tm=.225+.2*q+.05,Tw=.042*q;
+ if(rh==='svt')return gs(u,.03,.008,-.07)+gs(u,.05,.008,1.05)+gs(u,.07,.009,-.2)+gs(u,.03+.13,.03,.2);
+ if(rh==='hyperk')return gs(u,.1,.03,.04)+gs(u,.2,.016,-.12)+gs(u,.235,.02,.95)+gs(u,.29,.03,-.38)+gs(u,Tm+.02,.034,.85);
+ let v=gs(u,.1,.022,.12)+gs(u,.205,.008,-.08)+gs(u,.225,.009,1)+gs(u,.245,.01,-.22)+gs(u,Tm,Tw,.28);
+ if(rh==='stemi')v+=gs(u,(.255+Tm)/2,.06*q,.42)+gs(u,Tm,Tw*1.2,.18)-gs(u,.245,.01,-.12);
+ return v}
+const plethBeat=(u,rr)=>{const k=Math.min(1,rr/.7);return gs(u,.12+.21*k,.075*k,1)+gs(u,.12+.44*k,.06*k,.32)};
+function ecgSample(t){
+ const E=ECG;
+ if(E.rh==='vf')return {e:(.42*Math.sin(t*27.1)+.3*Math.sin(t*38.3+1)+.18*Math.sin(t*17.2+2))*(.65+.35*Math.sin(t*1.7)),p:0};
+ if(E.rh==='asys')return {e:.025*Math.sin(t*1.6)+(Math.random()-.5)*.012,p:0};
+ while(t-E.beat>=E.rr){E.beat+=E.rr;E.prr=E.rr;E.rr=60/E.hr*(1+(E.rh==='sinus'||E.rh==='stemi'?(Math.random()-.5)*.05:0))}
+ const u=t-E.beat,pr=E.prr||E.rr;
+ return {e:ecgBeat(u,E.rr,E.rh)+ecgBeat(u+pr,pr,E.rh)+.035*Math.sin(t*1.5)+(Math.random()-.5)*.012,p:E.sp?(plethBeat(u,E.rr)+plethBeat(u+pr,pr)+plethBeat(u+2*pr,pr))/1.05:0};
 }
-const ecgObs=new ResizeObserver(()=>drawEcg(lastV.hr));
+function ecgSize(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));return d}
+function ecgFrame(cv,ctx,d,x0,x1,tt){
+ const H=cv.height,eY=H*.45,eA=H*.27,pY=H*.92,pA=H*.2,px=1/(cv.width/5);
+ ctx.lineWidth=1.7*d;ctx.lineJoin='round';
+ for(let x=x0;x<x1;x++){const s=ecgSample(tt(x));
+  const pe=ECG.prev.e,pp=ECG.prev.p,ye=eY-s.e*eA,yp=pY-s.p*pA;
+  if(pe!==null&&x>0){ctx.strokeStyle='#39ff88';ctx.beginPath();ctx.moveTo(x-1,pe);ctx.lineTo(x,ye);ctx.stroke();
+   if(ECG.sp){ctx.strokeStyle='#4fd8ff';ctx.beginPath();ctx.moveTo(x-1,pp);ctx.lineTo(x,yp);ctx.stroke()}}
+  ECG.prev={e:ye,p:yp}}
+}
+function ecgStop(){cancelAnimationFrame(ECG.raf);ECG.raf=0}
+function ecgStart(v,sc){
+ const cv=$('#ecg');ecgStop();if(!cv)return;ECG.v=v;ECG.sc=sc;
+ const hr=v.hr;ECG.rh=v.rh||(hr==='VF'?'vf':(typeof hr!=='number'||hr<=0)?'asys':(RH_SC[sc.id]||'sinus'));
+ ECG.hr=typeof hr==='number'&&hr>0?hr:60;ECG.rr=Math.min(ECG.rr,60/ECG.hr);ECG.sp=typeof v.sp==='number'&&ECG.rh!=='vf'&&ECG.rh!=='asys';
+ cv.setAttribute('aria-label',`Monitor strip, lead II: ${RH_NAME[ECG.rh]}${typeof hr==='number'?', rate '+hr:''}`);
+ const lp=$('#lbP');if(lp)lp.hidden=!ECG.sp;ECG.cv=cv;const ctx=cv.getContext('2d');let d=ecgSize(cv);ECG.prev={e:null,p:null};
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(still){ctx.clearRect(0,0,cv.width,cv.height);const t0=ECG.t;ecgFrame(cv,ctx,d,0,cv.width,x=>t0+x*5/cv.width);ECG.t+=5;return}
+ ECG.x=0;ECG.last=null;ctx.clearRect(0,0,cv.width,cv.height);
+ const step=now=>{
+  if(ECG.cv!==cv||!cv.isConnected)return;
+  if(ECG.last===null)ECG.last=now;let dt=Math.min(.1,(now-ECG.last)/1000);ECG.last=now;
+  if(!document.hidden){const W=cv.width,n=Math.max(1,Math.round(dt*W/5)),x0=ECG.x,t0=ECG.t,gap=14*d;
+   for(let k=0;k<n;k++){const x=(x0+k)%W;if(x===0)ECG.prev={e:null,p:null};ctx.clearRect(x,0,1,cv.height);ctx.clearRect((x+gap)%W,0,1,cv.height)}
+   const end=x0+n;if(end<=W)ecgFrame(cv,ctx,d,x0,end,x=>t0+(x-x0)*5/W);else{ecgFrame(cv,ctx,d,x0,W,x=>t0+(x-x0)*5/W);ECG.prev={e:null,p:null};ecgFrame(cv,ctx,d,0,end-W,x=>t0+(x+W-x0)*5/W)}
+   ECG.x=end%W;ECG.t=t0+n*5/W}
+  ECG.raf=requestAnimationFrame(step)};
+ ECG.raf=requestAnimationFrame(step);
+}
+const ecgObs=new ResizeObserver(()=>{const cv=$('#ecg');if(!cv||ECG.cv!==cv)return;const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);if(Math.round(r.width*d)===cv.width&&Math.round(r.height*d)===cv.height)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return ecgStart(ECG.v,ECG.sc);ecgSize(cv);ECG.x=0;ECG.prev={e:null,p:null}});
 /* ---------- call mode ---------- */
 function scenList(){return SC.filter(sc=>stepsFor(sc,st.lv).length>=2)}
 function curVitals(sc,steps){let v={...sc.v};for(let k=0;k<=st.step&&k<steps.length;k++)Object.assign(v,steps[k].v||{});return v}
@@ -984,7 +1030,7 @@ function renderCall(){
  }
  const v=curVitals(sc,steps);
  $('#stage').innerHTML=`<div class="picker" role="list">${pick}</div><article class="card"><div class="dispatch"><h2>${esc(sc.title)}</h2><span class="cond">${esc(sc.cat)} · ${esc(protoOf(sc.r))}</span></div>${monitor(v)}<div class="body" style="padding-bottom:0"><p class="say"><b>Dispatch:</b> ${esc(sc.d)}</p></div>${body}</article><div class="row"><button class="ghost" id="rand">Random call</button></div>`;
- const e=$('#ecg');if(e){ecgObs.disconnect();ecgObs.observe(e);drawEcg(v.hr)}
+ const e=$('#ecg');ecgObs.disconnect();if(e){ecgObs.observe(e);ecgStart(v,sc)}else ecgStop();
  const cur=$('.pick[aria-current=true]');if(cur&&st.step===0&&!st.answered)cur.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function optsHtml(opts,a){return `<div class="opts" role="group" aria-label="Answer choices">${opts.map((x,k)=>{let c='',m='';if(a){if(x.o[1]){c=' right';m=a.pick===k?'Your answer, correct':'Correct answer'}else if(a.pick===k){c=' wrong';m='Your answer'}}return `<button class="opt${c}" data-k="${k}" ${a?'disabled':''}><span class="k">${'ABCD'[k]}</span><span class="ot">${esc(x.o[0])}${m?`<em class="mark">${m}</em>`:''}</span></button>`}).join('')}</div>`}
