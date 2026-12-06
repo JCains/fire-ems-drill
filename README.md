@@ -1,5 +1,7 @@
 # Fire & EMS Run Cards
 
+> **UH protocols only.** The EMS content follows the University Hospitals (UH) EMS Prehospital Protocols, 2026 R1.11. If you work under a different agency or medical director, consult your own protocols and guidelines: doses, scope and steps may differ. This is an unofficial study aid, not affiliated with University Hospitals.
+
 Scenario practice to keep fire and EMS skills current between calls. One HTML file, no install, no account. Progress stays in your browser.
 
 Pick your EMS level (EMT, AEMT or Paramedic) and your fire level (36-hour Volunteer, Firefighter I or Firefighter II) when the app first opens (you can change them any time in **Settings**), then choose **EMS calls**, **Fire calls** or a **Mixed shift** that alternates between them.
