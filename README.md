@@ -23,7 +23,7 @@ Each level includes everything below it. AEMT practises every EMT item; Paramedi
 
 Built from the **UH EMS Prehospital Protocols, 2026 R1.11**. Every answer cites its protocol page, and steps are coloured by scope the same way the protocol is: EMT amber, AEMT green, Paramedic navy, Online Medical Control red.
 
-- **Run a call:** 21 calls on a live monitor (cardiac, respiratory, medical, trauma, pediatric, OB). Where the answer depends on certification, you get a scope check answered as your lower-level partner.
+- **Run a call:** 29 calls on a live, animated monitor (cardiac, respiratory, medical, trauma, pediatric, OB), including smoke inhalation with CO and cyanide, burns, chest trauma, crush, drowning, hypothermia, wide-complex tachycardia and a chainsaw amputation. Where the answer depends on certification, you get a scope check answered as your lower-level partner.
 - **Dose drill:** 84 dose and scope questions.
 - **Recall cards:** 34 cards to say out loud, then flip.
 - **MCI triage:** START triage against the clock, ten patients a round, with the protocol's MCI notification steps. Your county MCI plan sets the triage system.
@@ -32,8 +32,8 @@ Built from the **UH EMS Prehospital Protocols, 2026 R1.11**. Every answer cites 
 
 General firefighter training material: fire behavior, UL FSRI research, the 2024 Emergency Response Guidebook, OSHA two-in/two-out. Steps are tagged 36-hour, FFI or FFII by where the skill is usually taught.
 
-- **Run a call:** 9 fireground calls with a scene strip instead of a monitor: child trapped, Mayday, car and EV fire, grass fire by the tracks, CO alarm and kitchen fire, tanker rollover, extrication, strip mall, apartment search.
-- **Knowledge drill:** 45 questions.
+- **Run a call:** 15 fireground calls with a scene strip instead of a monitor: child trapped, Mayday, car fire, grass fire by the tracks, CO alarm and kitchen fire, tanker rollover, extrication, strip mall, apartment search, natural gas leak, wires down on a car, ice rescue, chimney fire, EV fire in a garage, restaurant hood fire.
+- **Knowledge drill:** 49 questions, including smoke-reading questions on real fire photos (credited, from Wikimedia Commons).
 - **Recall cards:** 18 cards.
 - **Pump ops:** pump discharge pressure problems for 1¾ in and 2½ in lines, with the worked answer.
 
