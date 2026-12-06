@@ -145,7 +145,10 @@ aside{display:grid;gap:16px;align-content:start}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
 .pick .dot{width:8px;height:8px;margin:0 0 0 3px}
-.partner{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:var(--panel);font-weight:600;font-size:15px}
+.partner{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--pc) 16%,var(--bg));border:2px solid var(--pc);font-weight:600;font-size:15.5px;line-height:1.45}
+.ask{margin:4px 0 14px;padding:12px 14px 2px;border-radius:10px;background:var(--panel);border-left:5px solid var(--lv)}
+.ask .say{margin:0 0 6px}
+.ask .q{font-size:27px;margin:0 0 12px;line-height:1.15}
 .mini{font-size:13px;color:var(--mut)}
 .key{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 footer{border-top:1px solid var(--line);padding:16px 0 28px;color:var(--mut);font-size:13.5px}
@@ -1287,6 +1290,7 @@ const hashLv={emt:'E',aemt:'A',paramedic:'P',ff36:'V',ffi:'F',ffii:'T'},lvHash={
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const li=l=>LV.indexOf(l);
+const PCV={E:'--emt',A:'--aemt',P:'--parat',V:'--v36',F:'--ff1',T:'--ff2t'};
 const seeStep=(s,l)=>(!s.lv||li(s.lv)<=li(l))&&(!s.only||[...s.only].some(x=>li(x)<=li(l)));
 const partnerOf=(s,l)=>s.only&&!s.only.includes(l)?[...s.only].filter(x=>li(x)<li(l)).sort((a,b)=>li(b)-li(a))[0]:null;
 const stepsFor=(sc,l)=>sc.steps.map((s,i)=>({...s,i,pt:partnerOf(s,l)})).filter(s=>seeStep(s,l));
@@ -1411,7 +1415,7 @@ function renderCall(){
   const opts=a?a.opts:shuffle(s.o.map((o,j)=>({o,j})),sc.id.length*31+st.step*7+li(st.lv));
   if(!a)st.curOpts=opts;
   body=`<div class="body"><div class="steps">${steps.map((x,k)=>`<span class="${k<st.step?(st.res[k]?'d':'x'):k===st.step?'n':''}"></span>`).join('')}</div>
-  ${s.pt?`<p class="partner"><span class="chip c-${s.pt}">${LVN[s.pt]}</span> Scope check: your ${LVN[s.pt]} partner is on this one. Answer as the ${LVN[s.pt]}.</p>`:''}${photo(s.ph,a)}<p class="say">${esc(s.say)}</p><p class="q" tabindex="-1">${esc(s.q)}</p>
+  ${s.pt?`<p class="partner" style="--pc:var(${PCV[s.pt]})"><span class="chip c-${s.pt}">${LVN[s.pt]}</span> <b>Scope check:</b> your ${LVN[s.pt]} partner is on this one. Answer as the ${LVN[s.pt]}.</p>`:''}${photo(s.ph,a)}<div class="ask"><p class="say">${esc(s.say)}</p><p class="q" tabindex="-1">${esc(s.q)}</p></div>
   ${optsHtml(opts,a)}
   ${a?fb(a.ok,a.ok?'':(opts[a.pick].o[2]||''),s.w,s.r||sc.r,s.t||s.lv)+`<div class="row"><button class="btn" id="next">${st.step+1<steps.length?'Next':'Finish call'}</button></div>`:''}</div>`;
  }
