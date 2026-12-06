@@ -1401,7 +1401,7 @@ function renderReview(){
  ${a?fb(a.ok,a.ok?'':(opts[a.pick].o[2]||''),w,r,t)+'<div class="row"><button class="btn" id="nextR">Next</button></div>':''}</div></article>`;
 }
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-function toFb(){const f=$('#stage .fb');if(!f)return;const h=f.querySelector('h3');if(h)h.focus({preventScroll:true});requestAnimationFrame(()=>f.scrollIntoView({block:'start',behavior:smooth()}))}
+function toFb(){const f=$('#stage .fb');if(!f)return;const h=f.querySelector('h3');if(h)h.focus({preventScroll:true});requestAnimationFrame(()=>{const y=scrollY+f.getBoundingClientRect().top-innerHeight*.45;if(y>scrollY+4)window.scrollTo({top:y,behavior:smooth()})})}
 function toTop(focusSel){const c=$('#stage .card');if(!c)return;const f=$(focusSel||'#stage .q,#stage .body h2,#stage .front');if(f){if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}requestAnimationFrame(()=>c.scrollIntoView({block:'start',behavior:smooth()}))}
 function refocus(sel){const b=$(sel);if(b)b.focus()}
 /* ---------- MCI triage (EMS) ---------- */
