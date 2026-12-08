@@ -1413,6 +1413,7 @@ function protoPages(sc){const pg=st.tr==='ems'&&PROTO[sc.id];if(!pg)return '';co
 /* ---------- scene photos ---------- */
 function photo(k,ans){const p=k&&PH[k];if(!p)return '';return `<figure class="scene"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" decoding="async"><figcaption>${ans?`<b>Reading it:</b> ${esc(p.read)}`:esc(p.cap)}<span class="cr">Photo: <a href="${p.href}" target="_blank" rel="noopener">${esc(p.by)}</a> · ${esc(p.lic)} · Wikimedia Commons</span></figcaption></figure>`}
 /* ---------- completed calls go to the back ---------- */
+function freshCall(){const o=callOrder(scenList());if(o.length){st.sc=o[0].id;st.step=0;st.res=[];st.answered=null}}
 function callOrder(list){const d=db[st.lv].doneSc||{},t=db[st.lv].doneAt||{};const un=list.filter(s=>d[s.id]===undefined),dn=list.filter(s=>d[s.id]!==undefined).sort((a,b)=>(t[a.id]||0)-(t[b.id]||0));return un.concat(dn)}
 function nextUp(list,random){const d=db[st.lv].doneSc||{};const o=callOrder(list).filter(s=>s.id!==st.sc);if(!o.length)return st.sc;const un=o.filter(s=>d[s.id]===undefined);const pool=un.length?un:o;return (random?pool[Math.floor(Math.random()*pool.length)]:pool[0]).id}
 function runDown(sc){const r=RUN[sc.id];if(!r)return '';const me=li(st.lv);
@@ -1607,7 +1608,7 @@ function render(){
 }
 function setLv(l,keepView){
  st.view='practice';
- if(l!==st.lv){if(trOf(l)!==st.tr)useTrack(trOf(l));st.lv=l;st.f='all';st.step=0;st.res=[];st.answered=null;st.drillI=null;st.cardI=null;st.flip=false;lastV={}}
+ if(l!==st.lv){if(trOf(l)!==st.tr)useTrack(trOf(l));st.lv=l;st.f='all';st.step=0;st.res=[];st.answered=null;st.drillI=null;st.cardI=null;st.flip=false;lastV={};freshCall()}
  st.lastLv[st.tr]=l;
  if(location.hash!=='#'+lvHash[l])history.replaceState(null,'','#'+lvHash[l]);
  render();
@@ -1621,7 +1622,7 @@ document.addEventListener('click',e=>{
  if(t.id==='setOk')return closeSettings();
  if(t.id==='home'){if($('#setDlg').open)return;return goHome()}
  if(t.dataset.pe||t.dataset.pf){const tr=t.dataset.pe?'ems':'fire',v=t.dataset.pe||t.dataset.pf;db.profile[tr]=v==='none'?null:v;store.set(db);if(v!=='none')st.lastLv[tr]=v;if($('#setDlg').open)renderSettings();else renderHome();const b=document.querySelector(`[data-${t.dataset.pe?'pe':'pf'}="${v}"]`);if(b)b.focus();return}
- if(t.dataset.start){const k=t.dataset.start,P=db.profile;st.mix=k==='mix';st.mode='call';const tr=k==='mix'?(Math.random()<.5?'ems':'fire'):k;setLv(P[tr]);if(st.mix){pickRandom();render()}window.scrollTo(0,0);return}
+ if(t.dataset.start){const k=t.dataset.start,P=db.profile;st.mix=k==='mix';st.mode='call';const tr=k==='mix'?(Math.random()<.5?'ems':'fire'):k;setLv(P[tr]);if(st.mix)pickRandom();else freshCall();render();const pk=$('.picker');if(pk)pk.scrollLeft=0;window.scrollTo(0,0);return}
  if(t.dataset.tr){if(t.dataset.tr!==st.tr)setLv(st.lastLv[t.dataset.tr]);return}
  if(t.classList.contains('tab')){setLv(t.dataset.l);refocus('#tab-'+t.dataset.l);return}
  if(t.dataset.f){const f=t.dataset.f;st.f=f;st.drillI=null;st.cardI=null;st.answered=null;st.flip=false;render();refocus(`[data-f="${f}"]`);return}
@@ -1662,6 +1663,7 @@ function fromHash(){const h=location.hash.slice(1),l=hashLv[h];if(l){if(l!==st.l
 window.addEventListener('hashchange',fromHash);
 {const l=hashLv[location.hash.slice(1)];if(l){useTrack(trOf(l));st.lv=l;st.view='practice';st.lastLv[st.tr]=l}else{useTrack('ems');st.lv=db.profile.ems||'A'}}
 for(const tr of ['ems','fire'])if(db.profile[tr]&&st.lastLv[tr]!==st.lv)st.lastLv[tr]=db.profile[tr];
+if(st.view==='practice')freshCall();
 render();
 $('#setDlg').addEventListener('cancel',e=>{e.preventDefault();if(db.ack)closeSettings()});
 if(!db.ack)openSettings();
