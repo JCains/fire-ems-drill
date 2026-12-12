@@ -36,7 +36,7 @@ Built from the **UH EMS Prehospital Protocols, 2026 R1.11**. Every answer cites 
 General firefighter training material: fire behavior, UL FSRI research, the 2024 Emergency Response Guidebook, OSHA two-in/two-out. Steps are tagged 36-hour, FFI or FFII by where the skill is usually taught.
 
 - **Run a call:** 20 fireground calls with a scene strip instead of a monitor: child trapped, Mayday, car fire, grass fire by the tracks, CO alarm and kitchen fire, tanker rollover, extrication, strip mall, apartment search, natural gas leak, wires down on a car, ice rescue, chimney fire, EV fire in a garage, restaurant hood fire, basement fire, propane cylinder fire, dumpster fire against a building, trench collapse, and an interstate crash.
-- **Knowledge drill:** 49 questions, including smoke-reading questions on real fire photos (credited, from Wikimedia Commons).
+- **Knowledge drill:** 45 questions.
 - **Recall cards:** 18 cards.
 - **Pump ops:** pump discharge pressure problems for 1¾ in and 2½ in lines, with the worked answer.
 
@@ -61,4 +61,3 @@ The code is MIT. See [LICENSE](LICENSE).
 The MIT license does not cover third-party material in this repo:
 
 - **Protocol pages** (`protocol/`) are rendered from the UH EMS Prehospital Protocols, 2026 R1.11, published by University Hospitals. They remain UH's material and are included for reference.
-- **Fire photos** come from Wikimedia Commons under their own Creative Commons licenses; each is credited in the app next to the photo.
