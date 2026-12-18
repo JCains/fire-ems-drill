@@ -490,6 +490,20 @@ chim:[['V','Get the occupants out. Close the stove air intake; don\'t open the s
 ev:[['V','Full PPE and SCBA. Treat battery vapor as toxic and flammable.'],['V','Occupants out; keep the door to the house closed.'],['V','Stop charging at the panel or charger if safe.'],['F','Large, sustained water on the battery pack from a protected position; protect the house.'],['F','Never cut or puncture the pack. Use the manufacturer\'s emergency response guide.'],['T','Monitor with the TIC; warn the tow operator about reignition and outdoor storage.']],
 hood:[['V','Stop anyone using water on burning oil. Class K wet chemical.'],['V','Confirm the hood system discharged and the fuel is shut off.'],['V','Get occupants out.'],['F','Check the duct along its full length, to the roof fan, with the TIC.'],['F','Open up concealed spaces where there is heat.'],['T','No cooking until the system is serviced and the duct is cleaned; notify the fire marshal.']]
 };
+/* Brand names: added after the first generic name in each piece of text. Refs and protocol names are left alone so progress keys don't change. */
+const BRANDS=[['albuterol/ipratropium','DuoNeb'],['epinephrine auto-injector','EpiPen'],['epinephrine','Adrenalin','racemic |push-dose '],['nitroglycerin','Nitrostat'],['naloxone','Narcan'],['glucagon','GlucaGen'],['albuterol','Proventil'],['ipratropium','Atrovent'],['ondansetron','Zofran'],['fentanyl','Sublimaze'],['midazolam','Versed'],['lorazepam','Ativan'],['diazepam','Valium'],['diphenhydramine','Benadryl'],['methylprednisolone','Solu-Medrol'],['TXA','Cyklokapron'],['ketorolac','Toradol'],['hydromorphone','Dilaudid'],['ketamine','Ketalar'],['morphine','Duramorph'],['lidocaine','Xylocaine'],['adenosine','Adenocard'],['amiodarone','Cordarone'],['haloperidol','Haldol'],['droperidol','Inapsine'],['oxytocin','Pitocin'],['cefazolin','Ancef'],['ceftriaxone','Rocephin'],['metoprolol','Lopressor'],['labetalol','Trandate'],['diltiazem','Cardizem'],['hydroxocobalamin','Cyanokit'],['warfarin','Coumadin'],['sildenafil','Viagra'],['tadalafil','Cialis'],['amlodipine','Norvasc'],['glipizide','Glucotrol'],['olanzapine','Zyprexa'],['amitriptyline','Elavil'],['furosemide','Lasix'],['acetaminophen','Tylenol']]
+ .map(([g,b,not])=>({b,re:new RegExp((not?'(?<!'+not+')':'')+'\\b'+g.replace('/','\\/')+'\\b(?!\\s*\\(|-)',g==='TXA'?'':'i')}));
+function brand(t){if(typeof t!=='string')return t;const used=[];
+ for(const x of BRANDS){if(t.includes(x.b)||used.some(u=>x.re.source.includes(u)))continue;const m=t.match(x.re);if(!m)continue;
+  t=t.slice(0,m.index+m[0].length)+' ('+x.b+')'+t.slice(m.index+m[0].length);
+  if(x.b==='DuoNeb')used.push('albuterol','ipratropium');if(x.b==='EpiPen')used.push('epinephrine')}
+ return t}
+for(const SC of [SC_E,SC_F])SC.forEach(sc=>{sc.d=brand(sc.d);sc.steps.forEach(s=>{s.say=brand(s.say);s.q=brand(s.q);s.w=brand(s.w);(s.o||[]).forEach(o=>{o[0]=brand(o[0]);if(o[2])o[2]=brand(o[2])})})});
+for(const DR of [DR_E,DR_F])DR.forEach(d=>{d[1]=brand(d[1]);d[2]=d[2].map(brand);d[3]=brand(d[3])});
+for(const CD of [CD_E,CD_F])CD.forEach(c=>{c[1]=brand(c[1]);if(Array.isArray(c[2]))c[2]=c[2].map(brand)});
+for(const R of [REM_E,REM_F,RUN])Object.values(R).forEach(a=>a.forEach(p=>{p[1]=brand(p[1])}));
+/* Protocol page (PDF page) for each EMS drill reference label */
+const DRPG={"10-12":220,"10-13":232,"10-4":46,"10-5":72,"11-13":233,"12-13":234,"12-2":28,"12-4":48,"12-6":114,"13-13":235,"14-13":236,"14-4":50,"14-5":76,"16-13":238,"16-5":78,"16-6":118,"18-13":240,"18-4":54,"18-6":120,"19-13":241,"2-12":212,"2-4":38,"2-6":104,"20-6":122,"22-13":244,"22-5":84,"23-13":245,"24-5":86,"25-13":247,"26-13":248,"28-13":250,"29-13":251,"30-13":252,"30-14":320,"31-13":253,"32-5":94,"33-13":255,"34-13":256,"35-13":257,"36-13":258,"36-5":98,"39-13":261,"4-12":214,"4-2":20,"4-3":34,"4-4":40,"4-9":148,"40-13":262,"41-13":263,"42-13":264,"43-13":265,"44-13":266,"46-13":268,"47-13":269,"48-13":270,"6-1":6,"6-13":228,"7-1":7,"8-1":8,"8-14":298,"8-4":44,"8-5":70,"8-6":110,"9-13":231};
 const TR={
  ems:{extra:'MCI triage',LV:['E','A','P'],SC:SC_E,REM:REM_E,DR:DR_E,CD:CD_E,CAT:CAT_E,RL:'Protocol',name:'EMS',drill:'Dose drill',drillH:'Dose and scope drill',
   sub:'Practice calls built from the UH EMS Prehospital Protocols, 2026 R1.11',
@@ -605,6 +619,8 @@ const ecgObs=new ResizeObserver(()=>{const cv=$('#ecg');if(!cv||ECG.cv!==cv)retu
 /* ---------- protocol pages in the debrief ---------- */
 function protoPages(sc){const pg=st.tr==='ems'&&PROTO[sc.id];if(!pg)return '';const name=sc.r.replace(/^\S+\s*/,'');
  return `<section class="proto" aria-labelledby="h-proto"><h3 id="h-proto">Protocol: ${esc(name)}</h3><p class="mini">Page${pg.length>1?'s':''} ${pg.map(x=>x[1]).join(' and ')}. Tap a page to open it full size.</p>${pg.map((x,k)=>`<figure><a href="protocol/p${x[0]}.webp" target="_blank" rel="noopener"><img src="protocol/p${x[0]}.webp" width="1224" height="1584" loading="lazy" decoding="async" alt="UH EMS protocol page ${x[1]}, ${esc(name)}, ${k?'history and key points':'treatment algorithm'}" onerror="this.closest('figure').classList.add('noimg')"></a><figcaption>${x[1]} · ${k?'Key points':'Algorithm'}</figcaption><p class="off">Page ${x[1]} is not available offline. Open the app from its link or keep the protocol folder next to this file.</p></figure>`).join('')}</section>`}
+function drillPage(r){const l=String(r).match(/^\d+-\d+/);const pg=st.tr==='ems'&&l&&DRPG[l[0]];if(!pg)return '';const name=String(r).replace(/^\S+\s*/,'');
+ return `<section class="proto" aria-labelledby="h-dproto"><h3 id="h-dproto">Protocol: ${esc(name)}</h3><p class="mini">Page ${l[0]}. Tap the page to open it full size.</p><figure><a href="protocol/p${pg}.webp" target="_blank" rel="noopener"><img src="protocol/p${pg}.webp" width="1224" height="1584" loading="lazy" decoding="async" alt="UH EMS protocol page ${l[0]}, ${esc(name)}" onerror="this.closest('figure').classList.add('noimg')"></a><figcaption>${l[0]} · ${esc(name)}</figcaption><p class="off">Page ${l[0]} is not available offline. Open the app from its link or keep the protocol folder next to this file.</p></figure></section>`}
 /* ---------- completed calls go to the back ---------- */
 function freshCall(){st.picked=false;const o=callOrder(scenList());if(o.length){st.sc=o[0].id;st.step=0;st.res=[];st.answered=null}}
 function callOrder(list){const d=db[st.lv].doneSc||{},t=db[st.lv].doneAt||{};const un=list.filter(s=>d[s.id]===undefined),dn=list.filter(s=>d[s.id]!==undefined).sort((a,b)=>(t[a.id]||0)-(t[b.id]||0));return un.concat(dn)}
@@ -659,7 +675,7 @@ function renderDrill(){
  $('#stage').innerHTML=filt(DR)+`<article class="card"><div class="dispatch"><h2>${TR[st.tr].drillH}</h2><span class="cond">${pool.length} questions${st.f==='all'?' through '+LVN[st.lv]:' · '+LVN[st.f]+' only'} · ${it?'seen '+it.seen+'×':'new'}</span></div><div class="body">
  <div class="ref" style="margin:0 0 4px">${chips(d[0])}</div><p class="q" tabindex="-1">${esc(d[1])}</p>
  ${optsHtml(opts,a)}
- ${a?fb(a.ok,'',d[3],d[4],'')+'<div class="row"><button class="btn" id="nextD">Next question</button></div>':''}</div></article>`;
+ ${a?fb(a.ok,'',d[3],d[4],'')+'<div class="row"><button class="btn" id="nextD">Next question</button></div>'+drillPage(d[4]):''}</div></article>`;
 }
 /* ---------- cards mode ---------- */
 function renderCards(){
