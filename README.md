@@ -25,7 +25,7 @@ Each level includes everything below it. AEMT practises every EMT item; Paramedi
 
 Built from the **UH EMS Prehospital Protocols, 2026 R1.11**. Every answer cites its protocol page, and steps are coloured by scope the same way the protocol is: EMT amber, AEMT green, Paramedic navy, Online Medical Control red.
 
-- **Run a call:** 46 calls on a live, animated monitor: cardiac (including PEA arrest), respiratory, medical (including syncope, hypertensive emergency and a cardiotoxic overdose), OB (including eclampsia and abnormal births), 10 trauma calls (including abdominal, maxillofacial, trauma arrest, burns, chest, crush, drowning and amputation) and 11 pediatric calls (croup, asthma, anaphylaxis, seizure, bike vs car, scald burn, asystole/PEA, bradycardia, choking infant, SVT, septic shock).
+- **Run a call:** 49 calls on a live, animated monitor: cardiac (including PEA arrest and field termination), respiratory, medical (including syncope, hypertensive emergency, a cardiotoxic overdose and cyanide), OB (including eclampsia, abnormal births and postpartum hemorrhage), 10 trauma calls (including abdominal, maxillofacial, trauma arrest, burns, chest, crush, drowning and amputation) and 11 pediatric calls (croup, asthma, anaphylaxis, seizure, bike vs car, scald burn, asystole/PEA, bradycardia, choking infant, SVT, septic shock).
 - **Protocol pages in the review:** the end-of-call debrief shows that call's protocol page and its key points page, rendered from the PDF (the `protocol/` folder). Tap a page to open it full size. Where the answer depends on certification, you get a scope check answered as your lower-level partner.
 - **Dose drill:** 84 dose and scope questions.
 - **Recall cards:** 34 cards to say out loud, then flip.
@@ -49,6 +49,10 @@ The call ends with a debrief: what to remember on that type of call, a step-by-s
 Open `index.html` in any browser, or host it anywhere that serves static files (GitHub Pages works: Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
 
 On iPhone, open the site in Safari, tap **Share**, then **Add to Home Screen**. It gets its own icon and opens full screen. The page carries a `noindex` tag so search engines skip it.
+
+## Tests
+
+`node tests/new-calls.js` (needs Node and Playwright) plays the newest EMS calls at the EMT, AEMT and Paramedic levels and checks each one reaches its debrief with no page errors. Pass call ids to test others, for example `node tests/new-calls.js chf ana`.
 
 ## Scope
 
