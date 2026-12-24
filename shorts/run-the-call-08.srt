@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:05,850
+Everyone in the house is sick. The pulse ox says they're fine.
+
+2
+00:00:05,900 --> 00:00:12,950
+Dispatch: Family of four, all with headaches and nausea. The furnace was just turned on.
+
+3
+00:00:13,000 --> 00:00:20,750
+All dizzy and nauseous. Dad is drowsy, the kids threw up. Pulse ox: 99% on all four.
+
+4
+00:00:20,800 --> 00:00:29,850
+What does the 99% tell you? A, They're fine. B, Nothing you can trust. C, Hyperventilation. D, Broken probe.
+
+5
+00:00:34,900 --> 00:00:46,550
+It's B: Nothing you can trust. A regular pulse ox can't tell carbon monoxide from oxygen, so it reads high. The whole house sick points to CO.
+
+6
+00:00:46,600 --> 00:00:52,450
+Everyone out, high-flow oxygen, and a CO meter if you have one.
+
+7
+00:00:52,500 --> 00:00:56,650
+Run more calls like this for free. Link in bio. Follow your local protocols.

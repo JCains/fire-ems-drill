@@ -1,0 +1,362 @@
+[
+ {
+  "id": 1,
+  "file": "run-the-call-01.mp4",
+  "len": 58.7,
+  "answer": "C, Epinephrine IM, 0.3 mg, outer thigh",
+  "lines": [
+   {
+    "t": 0,
+    "say": "Bee sting. Lips swelling. Pressure dropping. What goes in first?"
+   },
+   {
+    "t": 5.1,
+    "say": "Dispatch: 24-year-old female stung by a bee at a softball game. Says her throat feels tight."
+   },
+   {
+    "t": 12.6,
+    "say": "Hives head to toe, lips and tongue swelling, wheezing in all fields. She's anxious and pale."
+   },
+   {
+    "t": 20.1,
+    "say": "What goes in first? A, Albuterol nebulizer. B, Diphenhydramine. C, Epinephrine IM, 0.3 mg, outer thigh. D, Oral glucose."
+   },
+   {
+    "t": 34.2,
+    "say": "It's C: Epinephrine IM, 0.3 mg, outer thigh. Airway swelling plus low blood pressure is anaphylaxis. Epinephrine treats both. Antihistamines and albuterol help, but neither fixes the airway or the pressure."
+   },
+   {
+    "t": 47.4,
+    "say": "Epi first, in the thigh. Repeat in 5 to 15 minutes if she isn't better."
+   },
+   {
+    "t": 54.5,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "file": "run-the-call-02.mp4",
+  "len": 58.2,
+  "answer": "B, IV dextrose",
+  "lines": [
+   {
+    "t": 0,
+    "say": "Looks like a stroke. Acts like a drunk. Check this first."
+   },
+   {
+    "t": 5.5,
+    "say": "Dispatch: 67-year-old male, confused and slurring. His wife says he's diabetic and skipped lunch."
+   },
+   {
+    "t": 12.2,
+    "say": "Sweaty, pale, combative, can't follow commands. He won't swallow when asked. Glucose reads 38."
+   },
+   {
+    "t": 18.9,
+    "say": "He won't swallow. What's next? A, Oral glucose between the cheek and gum. B, IV dextrose. C, Stroke alert and go. D, Naloxone."
+   },
+   {
+    "t": 34.5,
+    "say": "It's B: IV dextrose. Oral glucose needs a patient who can swallow and protect their airway. He can't. IV dextrose fixes the sugar in minutes, and low sugar can look exactly like a stroke."
+   },
+   {
+    "t": 48.9,
+    "say": "Every altered patient gets a glucose check before anything else."
+   },
+   {
+    "t": 54,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "file": "run-the-call-03.mp4",
+  "len": 58.2,
+  "answer": "B, Bedtime",
+  "lines": [
+   {
+    "t": 0,
+    "say": "One question decides where she goes."
+   },
+   {
+    "t": 3.6,
+    "say": "Dispatch: 72-year-old female, her husband says her face looks funny and she can't lift her coffee cup."
+   },
+   {
+    "t": 11.4,
+    "say": "Left face droop, left arm drift, slurred speech. Glucose 112. Fine at bedtime, found like this at 7."
+   },
+   {
+    "t": 19.6,
+    "say": "What's her last known well? A, 7 a.m., when found. B, Bedtime. C, When you arrived. D, Unknown."
+   },
+   {
+    "t": 33.3,
+    "say": "It's B: Bedtime. Last known well is the last time anyone saw her normal, not when she was found. Waking up with symptoms puts the clock at bedtime, and that time decides her treatment."
+   },
+   {
+    "t": 47.7,
+    "say": "Get the exact time, and a phone number for whoever saw her last."
+   },
+   {
+    "t": 54,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "file": "run-the-call-04.mp4",
+  "len": 57.9,
+  "answer": "B, Open the airway and bag him with oxygen",
+  "lines": [
+   {
+    "t": 0,
+    "say": "Four breaths a minute. Naloxone in your hand. Is that first?"
+   },
+   {
+    "t": 5.5,
+    "say": "Dispatch: Unresponsive male in a gas station bathroom. Bystander says he's turning blue."
+   },
+   {
+    "t": 11.8,
+    "say": "Pinpoint pupils, snoring respirations about 4 a minute, lips blue. Weak pulse at the wrist."
+   },
+   {
+    "t": 18.9,
+    "say": "What first? A, Naloxone, then wait. B, Open the airway and bag him with oxygen. C, Sternal rub. D, Recovery position."
+   },
+   {
+    "t": 33.8,
+    "say": "It's B: Open the airway and bag him with oxygen. The lack of oxygen is what kills him. Bagging fixes that now. Naloxone takes minutes, so give it while you breathe for him."
+   },
+   {
+    "t": 47.8,
+    "say": "Breathe for them first. Titrate naloxone to breathing, not to waking up."
+   },
+   {
+    "t": 53.7,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "file": "run-the-call-05.mp4",
+  "len": 59,
+  "answer": "C, Tension pneumothorax",
+  "lines": [
+   {
+    "t": 0,
+    "say": "Stabbed in the chest. Getting worse every minute. What is it?"
+   },
+   {
+    "t": 5.5,
+    "say": "Dispatch: 25-year-old male stabbed in the left chest outside a bar."
+   },
+   {
+    "t": 11,
+    "say": "Getting more short of breath. No breath sounds on the left. Neck veins bulging. Skin cool and pale."
+   },
+   {
+    "t": 19.2,
+    "say": "What's happening? A, Cardiac tamponade. B, Simple pneumothorax. C, Tension pneumothorax. D, Hemorrhagic shock."
+   },
+   {
+    "t": 31.4,
+    "say": "It's C: Tension pneumothorax. Absent breath sounds on one side, low pressure and distended neck veins is tension pneumothorax. Tamponade also gives JVD and low pressure, but the lung sounds are equal."
+   },
+   {
+    "t": 45,
+    "say": "Burp the chest seal, give oxygen, and get ALS for decompression. Don't wait for the trachea to shift: it's a late sign."
+   },
+   {
+    "t": 54.8,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "file": "run-the-call-06.mp4",
+  "len": 57.9,
+  "answer": "B, Croup",
+  "lines": [
+   {
+    "t": 0,
+    "say": "3 years old. Barking cough at midnight. Which one is it?"
+   },
+   {
+    "t": 5.5,
+    "say": "Dispatch: 3-year-old with trouble breathing. Mom says he sounds like a seal."
+   },
+   {
+    "t": 11.4,
+    "say": "Barking cough, stridor when he cries, low-grade fever, sick for two days. He's sitting on mom's lap, not drooling."
+   },
+   {
+    "t": 20,
+    "say": "What is it most likely? A, Epiglottitis. B, Croup. C, Foreign body. D, Asthma."
+   },
+   {
+    "t": 32.2,
+    "say": "It's B: Croup. A barking cough that builds over a couple of days, worse at night, is croup. Epiglottitis comes on fast with high fever, drooling and tripod sitting, and usually no cough."
+   },
+   {
+    "t": 46.2,
+    "say": "Keep him calm on mom's lap. Don't look in his throat. Crying makes the stridor worse."
+   },
+   {
+    "t": 53.7,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "file": "run-the-call-07.mp4",
+  "len": 57.5,
+  "answer": "B, Massage the fundus firmly",
+  "lines": [
+   {
+    "t": 0,
+    "say": "The baby's fine. Mom is bleeding out. Your hands fix this."
+   },
+   {
+    "t": 5.5,
+    "say": "Dispatch: Home birth 10 minutes ago. Mother bleeding heavily."
+   },
+   {
+    "t": 10.3,
+    "say": "Placenta delivered. Steady bright red bleeding, soaking towels. Her belly feels soft and boggy."
+   },
+   {
+    "t": 17,
+    "say": "What first? A, Pack the vagina with gauze. B, Massage the fundus firmly. C, Elevate her legs and wait. D, Pull on the cord."
+   },
+   {
+    "t": 33,
+    "say": "It's B: Massage the fundus firmly. Most bleeding after birth is a uterus that won't contract. Firm fundal massage makes it clamp down on the bleeding vessels. Putting the baby to the breast helps too."
+   },
+   {
+    "t": 47.8,
+    "say": "Soft uterus, massage. Firm uterus still bleeding, look for a tear."
+   },
+   {
+    "t": 53.3,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "file": "run-the-call-08.mp4",
+  "len": 56.7,
+  "answer": "B, Nothing you can trust",
+  "lines": [
+   {
+    "t": 0,
+    "say": "Everyone in the house is sick. The pulse ox says they're fine."
+   },
+   {
+    "t": 5.9,
+    "say": "Dispatch: Family of four, all with headaches and nausea. The furnace was just turned on."
+   },
+   {
+    "t": 13,
+    "say": "All dizzy and nauseous. Dad is drowsy, the kids threw up. Pulse ox: 99% on all four."
+   },
+   {
+    "t": 20.8,
+    "say": "What does the 99% tell you? A, They're fine. B, Nothing you can trust. C, Hyperventilation. D, Broken probe."
+   },
+   {
+    "t": 34.9,
+    "say": "It's B: Nothing you can trust. A regular pulse ox can't tell carbon monoxide from oxygen, so it reads high. The whole house sick points to CO."
+   },
+   {
+    "t": 46.6,
+    "say": "Everyone out, high-flow oxygen, and a CO meter if you have one."
+   },
+   {
+    "t": 52.5,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "file": "run-the-call-09.mp4",
+  "len": 58.6,
+  "answer": "C, Cool the gases and back out",
+  "lines": [
+   {
+    "t": 0,
+    "say": "Interior attack. The smoke just changed. Do you push or pull back?"
+   },
+   {
+    "t": 5.9,
+    "say": "Dispatch: Working fire, single-story ranch. You're on the nozzle, second room in."
+   },
+   {
+    "t": 11.8,
+    "say": "Dark, turbulent smoke banking down fast. Heat driving you to the floor. Flames rolling across the ceiling."
+   },
+   {
+    "t": 19.6,
+    "say": "What now? A, Push in to the seat. B, Vent more windows. C, Cool the gases and back out. D, Hold and wait."
+   },
+   {
+    "t": 35.2,
+    "say": "It's C: Cool the gases and back out. Rapid heat and rollover are flashover warnings. Short bursts into the gas layer buy time. Getting out is what saves you."
+   },
+   {
+    "t": 47.7,
+    "say": "Read the smoke on the way in. Dark, fast and turbulent means it's close."
+   },
+   {
+    "t": 54.4,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "file": "run-the-call-10.mp4",
+  "len": 55.6,
+  "answer": "B, Call a MAYDAY",
+  "lines": [
+   {
+    "t": 0,
+    "say": "Low air alarm. You're lost in the basement. First thing you do?"
+   },
+   {
+    "t": 5.9,
+    "say": "Dispatch: Basement fire. You got separated from your partner during search."
+   },
+   {
+    "t": 11.4,
+    "say": "Zero visibility. Your low-air alarm just went off. You don't know which way the stairs are."
+   },
+   {
+    "t": 18.9,
+    "say": "What first? A, Keep searching for the stairs. B, Call a MAYDAY. C, Pull your facepiece. D, Turn off your radio."
+   },
+   {
+    "t": 33.8,
+    "say": "It's B: Call a MAYDAY. The sooner you call it, the sooner RIT is coming. Then activate your PASS, control your breathing, and find a wall or a hose line."
+   },
+   {
+    "t": 46.6,
+    "say": "LUNAR: Location, Unit, Name, Assignment and Air, Resources needed."
+   },
+   {
+    "t": 51.4,
+    "say": "Run more calls like this for free. Link in bio. Follow your local protocols."
+   }
+  ]
+ }
+]

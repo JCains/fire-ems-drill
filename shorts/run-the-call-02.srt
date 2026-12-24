@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:05,450
+Looks like a stroke. Acts like a drunk. Check this first.
+
+2
+00:00:05,500 --> 00:00:12,150
+Dispatch: 67-year-old male, confused and slurring. His wife says he's diabetic and skipped lunch.
+
+3
+00:00:12,200 --> 00:00:18,850
+Sweaty, pale, combative, can't follow commands. He won't swallow when asked. Glucose reads 38.
+
+4
+00:00:18,900 --> 00:00:29,450
+He won't swallow. What's next? A, Oral glucose between the cheek and gum. B, IV dextrose. C, Stroke alert and go. D, Naloxone.
+
+5
+00:00:34,500 --> 00:00:48,850
+It's B: IV dextrose. Oral glucose needs a patient who can swallow and protect their airway. He can't. IV dextrose fixes the sugar in minutes, and low sugar can look exactly like a stroke.
+
+6
+00:00:48,900 --> 00:00:53,950
+Every altered patient gets a glucose check before anything else.
+
+7
+00:00:54,000 --> 00:00:58,150
+Run more calls like this for free. Link in bio. Follow your local protocols.

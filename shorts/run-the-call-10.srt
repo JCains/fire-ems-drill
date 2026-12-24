@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:05,850
+Low air alarm. You're lost in the basement. First thing you do?
+
+2
+00:00:05,900 --> 00:00:11,350
+Dispatch: Basement fire. You got separated from your partner during search.
+
+3
+00:00:11,400 --> 00:00:18,850
+Zero visibility. Your low-air alarm just went off. You don't know which way the stairs are.
+
+4
+00:00:18,900 --> 00:00:28,750
+What first? A, Keep searching for the stairs. B, Call a MAYDAY. C, Pull your facepiece. D, Turn off your radio.
+
+5
+00:00:33,800 --> 00:00:46,550
+It's B: Call a MAYDAY. The sooner you call it, the sooner RIT is coming. Then activate your PASS, control your breathing, and find a wall or a hose line.
+
+6
+00:00:46,600 --> 00:00:51,350
+LUNAR: Location, Unit, Name, Assignment and Air, Resources needed.
+
+7
+00:00:51,400 --> 00:00:55,550
+Run more calls like this for free. Link in bio. Follow your local protocols.

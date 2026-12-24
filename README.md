@@ -54,6 +54,12 @@ On iPhone, open the site in Safari, tap **Share**, then **Add to Home Screen**. 
 
 `node tests/new-calls.js` (needs Node and Playwright) plays the newest EMS calls at the EMT, AEMT and Paramedic levels and checks each one reaches its debrief with no page errors. Pass call ids to test others, for example `node tests/new-calls.js chf ana`.
 
+## Run the Call shorts
+
+`shorts/` holds 10 vertical videos (1080×1920, under 60 seconds) for YouTube Shorts, TikTok, Reels and Facebook: 8 EMS calls and 2 fire calls, each with a live monitor or scene strip, a question with four choices, a 5-second countdown and the answer. Captions (`.srt`), voiceover lines and post text are in [`shorts/SCRIPTS.md`](shorts/SCRIPTS.md). The scripts stick to national standards rather than UH-specific doses, and every video says to follow local protocols.
+
+To change one, edit `tools/shorts.js` and run `node tools/make-shorts.js 4` (needs Node, Playwright and ffmpeg).
+
 ## Scope
 
 Unofficial study aid. It is not affiliated with or endorsed by University Hospitals, and it does not replace your current protocols, your agency medical director, Online Medical Control or your department's SOGs.

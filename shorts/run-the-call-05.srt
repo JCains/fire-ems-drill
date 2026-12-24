@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:05,450
+Stabbed in the chest. Getting worse every minute. What is it?
+
+2
+00:00:05,500 --> 00:00:10,950
+Dispatch: 25-year-old male stabbed in the left chest outside a bar.
+
+3
+00:00:11,000 --> 00:00:19,150
+Getting more short of breath. No breath sounds on the left. Neck veins bulging. Skin cool and pale.
+
+4
+00:00:19,200 --> 00:00:26,350
+What's happening? A, Cardiac tamponade. B, Simple pneumothorax. C, Tension pneumothorax. D, Hemorrhagic shock.
+
+5
+00:00:31,400 --> 00:00:44,950
+It's C: Tension pneumothorax. Absent breath sounds on one side, low pressure and distended neck veins is tension pneumothorax. Tamponade also gives JVD and low pressure, but the lung sounds are equal.
+
+6
+00:00:45,000 --> 00:00:54,750
+Burp the chest seal, give oxygen, and get ALS for decompression. Don't wait for the trachea to shift: it's a late sign.
+
+7
+00:00:54,800 --> 00:00:58,950
+Run more calls like this for free. Link in bio. Follow your local protocols.
